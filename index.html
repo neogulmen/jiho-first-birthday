@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<title>이지호 첫돌 잔치 초대장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="이지호 첫돌 잔치 초대장">
+<meta property="og:title" content="이지호 첫돌 잔치에 초대합니다">
+<meta property="og:description" content="2027년 1월 23일 (토) 저녁 6시 · 서울 중랑구 망우로 353 C동 B1 더아너스">
+<meta property="og:image" content="https://neogulmen.github.io/jiho-first-birthday/img/hero-1.jpg">
+<meta property="og:image:width" content="756">
+<meta property="og:image:height" content="1344">
+<meta property="og:url" content="https://neogulmen.github.io/jiho-first-birthday/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/*
+  Always-bright pastel kindergarten birthday invitation theme:
+  Forced light mode so the invitation stays cheerful regardless of phone dark mode!
+  Ground: warm butter-milk pastel (#FFFBF2) with soft rainbow confetti falling gently,
+  pastel bunting flags across the top, stitched paper-cut card borders in strawberry pink,
+  sky blue, mint green, lavender, and sunshine yellow.
+*/
+
+:root {
+  color-scheme: light only;
+  --bg: #FFFBF2;
+  --paper: #FFFFFF;
+  --ink: #3A302B;
+  --muted: #7C6E66;
+  --pink: #FF8FAB;
+  --pink-bg: #FFF0F4;
+  --yellow: #FFD166;
+  --yellow-bg: #FFF9E2;
+  --sky: #74C0FC;
+  --sky-bg: #EEF8FF;
+  --mint: #8CE99A;
+  --mint-bg: #EFFFF2;
+  --lav: #B197FC;
+  --lav-bg: #F4F0FF;
+  --coral: #339AF0;
+  --shadow: 0 10px 26px rgba(255, 143, 171, 0.16);
+  --radius: 26px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #FFF7E8 0%, #FFF1F6 32%, #EEF9FF 68%, #FFFBF2 100%);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.68;
+  padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Pastel falling confetti layer */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+.cf {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 14px;
+  border-radius: 3px;
+  opacity: 0.72;
+  animation: fall linear infinite;
+}
+.cf.circle { border-radius: 50%; width: 9px; height: 9px; }
+@keyframes fall {
+  0% { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0; }
+  12% { opacity: 0.78; }
+  85% { opacity: 0.72; }
+  100% { transform: translateY(108vh) rotate(360deg) translateX(26px); opacity: 0; }
+}
+
+/* Pastel bunting garland at very top */
+.bunting {
+  position: relative;
+  z-index: 3;
+  max-width: 520px;
+  margin: 0 auto;
+  height: 44px;
+  overflow: hidden;
+}
+.bunting svg { width: 100%; height: 44px; display: block; }
+
+.wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* Floating Music Button */
+.bgm-btn {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 60;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 2px solid #FFE0E9;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  color: #3A302B;
+  font-family: "Jua", sans-serif;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 6px 18px rgba(255, 107, 107, 0.22);
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+.bgm-btn:active { transform: scale(0.94); }
+.bgm-disc {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: conic-gradient(#FF8FAB, #FFD166, #74C0FC, #8CE99A, #FF8FAB);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.bgm-disc::after {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff;
+}
+.bgm-btn.playing .bgm-disc { animation: spin 3s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(.22,1,.36,1), transform 0.8s cubic-bezier(.22,1,.36,1);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* Hero Carousel */
+.hero {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 2px 16px 6px;
+}
+.hero-badge {
+  text-align: center;
+  margin-bottom: 10px;
+  font-family: "Jua", sans-serif;
+  font-size: 15px;
+  color: #4A7FB5;
+  letter-spacing: 0.02em;
+}
+.hero-frame {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 5px solid #FFFFFF;
+  box-shadow: 0 14px 32px rgba(255, 143, 171, 0.26);
+  background: #FFF9E2;
+  aspect-ratio: 9 / 16;
+  max-height: 80vh;
+  margin: 0 auto;
+}
+.slides {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(.22,1,.36,1);
+  touch-action: pan-y;
+}
+.slide { min-width: 100%; height: 100%; }
+.slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 2px solid #D0EBFF;
+  background: rgba(255,255,255,0.92);
+  color: #4A7FB5;
+  font-size: 22px;
+  font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.hero-nav.prev { left: 10px; }
+.hero-nav.next { right: 10px; }
+.hero-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: #FFD6E0;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+.dot.active { width: 28px; border-radius: 99px; background: #74C0FC; }
+.hero-caption {
+  text-align: center;
+  margin-top: 8px;
+  font-family: "Gaegu", cursive;
+  font-size: 20px;
+  color: #8D766B;
+  font-weight: 700;
+}
+
+/* Pastel Kindergarten Cards */
+section { margin-top: 28px; }
+.card {
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 26px 20px;
+  box-shadow: var(--shadow);
+  border: 2.5px dashed #FFD1DC;
+  position: relative;
+}
+.card.sky { border-color: #A5D8FF; background: #FCFEFF; }
+.card.yellow { border-color: #FFE066; background: #FFFEF7; }
+.card.mint { border-color: #8CE99A; background: #FAFFFB; }
+.card.lav { border-color: #D0BFFF; background: #FCFAFF; }
+
+.tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 82px;
+  height: 20px;
+  border-radius: 4px;
+  background: rgba(255, 209, 102, 0.78);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+}
+.tape.pink { background: rgba(255, 173, 198, 0.8); transform: translateX(-50%) rotate(1.5deg); }
+.tape.sky { background: rgba(165, 216, 255, 0.85); transform: translateX(-50%) rotate(-1deg); }
+.tape.mint { background: rgba(140, 233, 154, 0.82); transform: translateX(-50%) rotate(1.8deg); }
+.tape.lav { background: rgba(208, 191, 255, 0.85); transform: translateX(-50%) rotate(-1.6deg); }
+
+.sec-title {
+  margin: 4px 0 14px;
+  font-family: "Jua", sans-serif;
+  font-size: 25px;
+  text-align: center;
+  color: #3A302B;
+}
+.sec-sub {
+  margin: -8px 0 18px;
+  text-align: center;
+  font-family: "Gaegu", cursive;
+  font-size: 19px;
+  color: #8D766B;
+  font-weight: 700;
+}
+
+/* Greeting */
+.greeting-text {
+  text-align: center;
+  font-size: 15.5px;
+  line-height: 2.0;
+  white-space: pre-line;
+  margin: 0;
+  color: #463A34;
+}
+.parents-line {
+  margin-top: 20px;
+  padding: 14px 12px;
+  border-radius: 18px;
+  background: var(--sky-bg);
+  text-align: center;
+  font-size: 15.5px;
+  color: #3A302B;
+}
+.parents-line strong {
+  font-family: "Jua", sans-serif;
+  font-size: 20px;
+  color: #3A302B;
+  font-weight: 400;
+}
+
+/* Profile */
+.profile-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.profile-photo {
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid #FFFFFF;
+  box-shadow: 0 8px 24px rgba(255, 209, 102, 0.45), 0 0 0 4px #FFE066;
+  background: #FFF9E2;
+  display: block;
+}
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.p-item {
+  border-radius: 18px;
+  padding: 14px 10px;
+  text-align: center;
+}
+.p-item.c1 { background: var(--pink-bg); }
+.p-item.c2 { background: var(--sky-bg); }
+.p-item.c3 { background: var(--mint-bg); }
+.p-item.c4 { background: var(--lav-bg); }
+.p-item.wide {
+  grid-column: span 2;
+  background: var(--yellow-bg);
+}
+.p-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #8D766B;
+  margin-bottom: 4px;
+}
+.p-val {
+  font-family: "Jua", sans-serif;
+  font-size: 18px;
+  color: #3A302B;
+}
+.p-desc {
+  font-size: 14.5px;
+  line-height: 1.7;
+  margin: 0;
+  color: #3A302B;
+  font-weight: 500;
+}
+
+/* Calendar + D-day */
+.dday-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.dday-box {
+  border-radius: 16px;
+  padding: 12px 4px;
+  text-align: center;
+}
+.dday-box:nth-child(1) { background: #FFE3EC; }
+.dday-box:nth-child(2) { background: #FFF3BF; }
+.dday-box:nth-child(3) { background: #D0EBFF; }
+.dday-box:nth-child(4) { background: #D3F9D8; }
+.dday-num {
+  font-family: "Jua", sans-serif;
+  font-size: 27px;
+  line-height: 1.1;
+  color: #3A302B;
+}
+.dday-unit { font-size: 11.5px; font-weight: 700; color: #7C6E66; margin-top: 2px; }
+.cal-head {
+  text-align: center;
+  font-family: "Jua", sans-serif;
+  font-size: 20px;
+  color: #339AF0;
+  margin-bottom: 10px;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+  font-size: 14px;
+}
+.cal-dow { font-size: 12.5px; font-weight: 800; color: #7C6E66; padding-bottom: 6px; }
+.cal-dow.sun, .cal-cell.sun { color: #FF6B6B; }
+.cal-dow.sat, .cal-cell.sat { color: #339AF0; }
+.cal-cell {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 600;
+  position: relative;
+}
+.cal-cell.party {
+  background: #4DABF7;
+  color: #fff !important;
+  font-weight: 800;
+  box-shadow: 0 5px 14px rgba(77, 171, 247, 0.35);
+}
+.cal-cell.bday {
+  background: #FFF3BF;
+}
+.cal-cell.bday::after {
+  content: "생일";
+  position: absolute;
+  bottom: -4px;
+  font-size: 9px;
+  color: #E8590C;
+  font-weight: 800;
+}
+.cal-note {
+  margin: 16px 0 0;
+  text-align: center;
+  font-family: "Gaegu", cursive;
+  font-size: 18px;
+  font-weight: 700;
+  color: #7C6E66;
+}
+
+/* Gallery */
+.gal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.gal-item {
+  border: 3px solid #FFF;
+  padding: 0;
+  background: #FFF9E2;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+.gal-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform .25s ease;
+}
+.gal-item:active img { transform: scale(0.95); }
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(42, 34, 30, 0.92);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100%; max-height: 76vh; border-radius: 18px; border: 4px solid #fff; object-fit: contain; }
+.lb-cap { color: #FFF8EC; margin-top: 12px; font-family: "Gaegu", cursive; font-size: 21px; text-align: center; font-weight: 700; }
+.lb-controls { display: flex; gap: 12px; margin-top: 16px; }
+.lb-btn {
+  min-width: 56px; height: 44px; padding: 0 18px;
+  border-radius: 999px; border: none;
+  background: #FFE0E9; color: #3A302B;
+  font-family: "Jua", sans-serif; font-size: 15px; cursor: pointer;
+}
+
+/* Location */
+.map-frame {
+  width: 100%;
+  height: 240px;
+  border: 3px solid #D0EBFF;
+  border-radius: 18px;
+  background: #EEF8FF;
+  display: block;
+}
+.addr-box { margin-top: 14px; text-align: center; }
+.addr-name { font-family: "Jua", sans-serif; font-size: 21px; color: #3A302B; }
+.addr-text { font-size: 14.5px; color: #6E625B; margin: 4px 0 12px; user-select: text; }
+.btn-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.btn-row.three { grid-template-columns: repeat(3, 1fr); margin-top: 8px; }
+.btn {
+  height: 44px;
+  border-radius: 14px;
+  border: 2px solid #FFE0E9;
+  background: #FFF;
+  color: #3A302B;
+  font-family: "Jua", sans-serif;
+  font-size: 14.5px;
+  display: inline-flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .12s ease;
+}
+.btn:active { transform: scale(0.96); }
+.btn.primary { background: #4DABF7; color: #fff; border-color: #4DABF7; }
+.btn.naver { background: #03C75A; color: #fff; border-color: #03C75A; }
+.btn.kakao { background: #FEE500; color: #191919; border-color: #FEE500; }
+.btn.google { background: #EEF8FF; color: #1971C2; border-color: #A5D8FF; }
+
+.guide-list {
+  margin: 18px 0 0;
+  padding: 16px 14px 4px;
+  border-radius: 18px;
+  background: #FFF9E2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.guide-item { font-size: 14px; line-height: 1.58; padding-bottom: 10px; border-bottom: 1px dashed rgba(58,48,43,0.12); }
+.guide-item:last-child { border-bottom: none; }
+.guide-item strong { display: block; font-family: "Jua", sans-serif; font-size: 15.5px; color: #E8590C; margin-bottom: 2px; font-weight: 400; }
+.guide-item span { color: #4E433D; }
+
+/* Account Accordion */
+.acc { border: 2px solid #D0BFFF; border-radius: 16px; overflow: hidden; margin-bottom: 10px; background: #fff; }
+.acc-head {
+  width: 100%; height: 50px; padding: 0 16px;
+  background: #F4F0FF; border: none; color: #3A302B;
+  font-family: "Jua", sans-serif; font-size: 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer;
+}
+.acc-body { display: none; padding: 14px 16px; background: #fff; font-size: 14px; }
+.acc.open .acc-body { display: block; }
+.acc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; user-select: text; }
+.acc-copy {
+  height: 36px; padding: 0 12px;
+  border-radius: 10px; border: 2px solid #FFE066;
+  background: #FFF9E2; color: #3A302B;
+  font-family: "Jua", sans-serif; font-size: 13.5px; cursor: pointer; white-space: nowrap;
+}
+
+/* RSVP & Guestbook */
+.form-stack { display: flex; flex-direction: column; gap: 10px; }
+.field, .textarea, .select {
+  width: 100%; min-height: 44px;
+  border-radius: 14px; border: 2px solid #D3F9D8;
+  background: #FFFFFF; color: #3A302B;
+  padding: 10px 14px;
+  font-family: "Pretendard", sans-serif; font-size: 14.5px;
+}
+.textarea { min-height: 82px; resize: vertical; }
+.rsvp-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rsvp-opt {
+  height: 44px; border-radius: 14px;
+  border: 2px solid #FFE0E9; background: #FFF;
+  color: #3A302B; font-family: "Jua", sans-serif; font-size: 15px; cursor: pointer;
+}
+.rsvp-opt.active { background: #4DABF7; color: #fff; border-color: #4DABF7; }
+.gb-list { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.gb-item { background: #FFFFFF; border: 2px solid #FFE0E9; border-radius: 16px; padding: 12px 14px; font-size: 14px; }
+.gb-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.gb-name { font-family: "Jua", sans-serif; font-size: 16px; color: #3A302B; }
+.gb-badge {
+  font-size: 11.5px; padding: 2px 9px; border-radius: 99px;
+  background: #FFF3BF; color: #3A302B; font-weight: 700;
+}
+.gb-msg { margin: 0; color: #4E433D; white-space: pre-wrap; }
+
+footer {
+  margin-top: 34px;
+  text-align: center;
+  font-family: "Gaegu", cursive;
+  font-size: 22px;
+  font-weight: 700;
+  color: #4A7FB5;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(20px);
+  background: #3A302B;
+  color: #fff;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-family: "Jua", sans-serif;
+  font-size: 14.5px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all .25s ease;
+  z-index: 120;
+  box-shadow: 0 6px 18px rgba(58, 48, 43, 0.25);
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+
+<div class="bunting" aria-hidden="true">
+  <svg viewBox="0 0 520 44" preserveAspectRatio="none">
+    <path d="M0,6 Q260,24 520,6" fill="none" stroke="#D7BFA8" stroke-width="2"/>
+    <polygon points="16,8 56,11 33,38" fill="#FF9EB5"/>
+    <polygon points="64,12 104,15 81,40" fill="#FFE066"/>
+    <polygon points="112,15 152,17 130,41" fill="#74C0FC"/>
+    <polygon points="160,17 200,19 178,42" fill="#8CE99A"/>
+    <polygon points="208,19 248,20 227,43" fill="#D0BFFF"/>
+    <polygon points="256,20 296,19 277,43" fill="#FF9EB5"/>
+    <polygon points="304,19 344,17 325,42" fill="#FFE066"/>
+    <polygon points="352,17 392,15 373,41" fill="#74C0FC"/>
+    <polygon points="400,15 440,12 421,40" fill="#8CE99A"/>
+    <polygon points="448,11 488,8 469,38" fill="#D0BFFF"/>
+  </svg>
+</div>
+
+<audio id="bgm" src="bgm.mp3" loop preload="auto" playsinline></audio>
+<button id="bgmBtn" class="bgm-btn" type="button" aria-label="배경음악 재생 또는 정지">
+  <span class="bgm-disc"></span>
+  <span id="bgmLabel">노래 켜기</span>
+</button>
+
+<header class="hero">
+  <div class="hero-badge">우리 지호의 첫 번째 생일 파티</div>
+  <div class="hero-frame" id="heroFrame">
+    <div class="slides" id="slides">
+      <div class="slide"><img src="img/hero-1.jpg" alt="지호 첫돌 메인 포스터 1 - 노란 두건 큐빅 선글라스"></div>
+      <div class="slide"><img src="img/hero-2.jpg" alt="지호 첫돌 메인 포스터 2 - 지호마트 대파 카트"></div>
+      <div class="slide"><img src="img/hero-3.jpg" alt="지호 첫돌 메인 포스터 3 - 졸라맨 나비넥타이"></div>
+    </div>
+    <button class="hero-nav prev" type="button" id="heroPrev" aria-label="이전 포스터">‹</button>
+    <button class="hero-nav next" type="button" id="heroNext" aria-label="다음 포스터">›</button>
+  </div>
+  <div class="hero-dots" id="heroDots">
+    <button class="dot active" type="button" data-i="0" aria-label="1번 포스터"></button>
+    <button class="dot" type="button" data-i="1" aria-label="2번 포스터"></button>
+    <button class="dot" type="button" data-i="2" aria-label="3번 포스터"></button>
+  </div>
+  <div class="hero-caption">밀어서 메인 포스터 3장을 넘겨보세요</div>
+</header>
+
+<main class="wrap">
+  <section class="reveal">
+    <div class="card">
+      <div class="tape pink"></div>
+      <h2 class="sec-title">초대합니다</h2>
+      <p class="greeting-text">병오년 붉은 말띠 해,
+따뜻한 선물처럼 찾아온 우리 지호가
+어느덧 첫 번째 생일을 맞았습니다.
+
+조금 겁은 많아도 사람을 참 좋아해서
+배시시 웃으며 용기를 내는 사랑둥이 지호!
+맛있는 걸 먹을 때 제일 행복한 먹보 왕자가
+고마운 분들과 첫 생일상을 나누려 합니다.
+
+귀한 걸음 하시어 지호의 환한 웃음을 함께 보고,
+앞날에 따뜻한 축복과 덕담 한마디 보태 주세요.</p>
+      <div class="parents-line">
+        아빠 <strong>이지성</strong> · 엄마 <strong>이호경</strong>의 아들<br>
+        사랑둥이 <strong>이지호</strong> 드림
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="card yellow">
+      <div class="tape"></div>
+      <h2 class="sec-title">지호를 소개해요</h2>
+      <div class="profile-hero">
+        <img class="profile-photo" src="img/profile-jiho.jpg" alt="왕관 쓰고 방긋 웃는 이지호 프로필 사진">
+      </div>
+      <div class="profile-grid">
+        <div class="p-item c1">
+          <div class="p-label">이름</div>
+          <div class="p-val">이지호</div>
+        </div>
+        <div class="p-item c2">
+          <div class="p-label">생일</div>
+          <div class="p-val">2026. 01. 24</div>
+        </div>
+        <div class="p-item c3">
+          <div class="p-label">띠</div>
+          <div class="p-val">병오년 붉은 말띠</div>
+        </div>
+        <div class="p-item c4">
+          <div class="p-label">취미 · 특기</div>
+          <div class="p-val">맛있는 거 먹기</div>
+        </div>
+        <div class="p-item wide">
+          <div class="p-label">성격 한 줄 요약</div>
+          <p class="p-desc">겁은 좀 많지만 사람을 너무 좋아해서 용기를 내는,<br>사랑이 가득한 우리 집 1등 사랑둥이!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="card sky">
+      <div class="tape sky"></div>
+      <h2 class="sec-title">언제 만나나요?</h2>
+      <p class="sec-sub">2027년 1월 23일 (토) 저녁 6시</p>
+      <div class="dday-bar">
+        <div class="dday-box"><div class="dday-num" id="dDays">--</div><div class="dday-unit">일</div></div>
+        <div class="dday-box"><div class="dday-num" id="dHours">--</div><div class="dday-unit">시간</div></div>
+        <div class="dday-box"><div class="dday-num" id="dMins">--</div><div class="dday-unit">분</div></div>
+        <div class="dday-box"><div class="dday-num" id="dSecs">--</div><div class="dday-unit">초</div></div>
+      </div>
+      <div class="cal-head">2027년 1월</div>
+      <div class="cal-grid" id="calGrid"></div>
+      <p class="cal-note">진짜 생일은 1월 24일, 잔치는 하루 전 토요일 저녁 6시에 열어요!</p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="card">
+      <div class="tape pink"></div>
+      <h2 class="sec-title">지호의 순간들</h2>
+      <p class="sec-sub">사진을 톡 눌러 크게 보세요</p>
+      <div class="gal-grid" id="galGrid"></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="card sky">
+      <div class="tape sky"></div>
+      <h2 class="sec-title">오시는 길</h2>
+      <iframe class="map-frame" src="https://maps.google.com/maps?q=37.5981008,127.0905139&amp;z=16&amp;output=embed" title="더아너스 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="addr-box">
+        <div class="addr-name">더아너스 (C동 지하 1층)</div>
+        <div class="addr-text">서울특별시 중랑구 망우로 353<br>상봉 프레미어스 엠코(이노시티) C동 B1</div>
+        <div class="btn-row">
+          <button class="btn primary" type="button" id="copyAddrBtn">주소 복사</button>
+          <a class="btn" href="tel:02-439-1300">전화 02-439-1300</a>
+        </div>
+        <div class="btn-row three">
+          <a class="btn naver" href="https://map.naver.com/p/search/%EB%8D%94%EC%95%84%EB%84%88%EC%8A%A4%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EB%9E%91%EA%B5%AC%20%EB%A7%9D%EC%9A%B0%EB%A1%9C%20353" target="_blank" rel="noopener">네이버지도</a>
+          <a class="btn kakao" href="https://map.kakao.com/link/to/%EB%8D%94%EC%95%84%EB%84%88%EC%8A%A4,37.5981008,127.0905139" target="_blank" rel="noopener">카카오맵</a>
+          <a class="btn google" href="https://maps.google.com/?cid=17236153313515093379" target="_blank" rel="noopener">구글지도</a>
+        </div>
+      </div>
+      <div class="guide-list">
+        <div class="guide-item">
+          <strong>지하철로 오실 때</strong>
+          <span>· <b>망우역</b> (경의중앙선·경춘선) 1번 출구 도보 약 2~3분<br>· <b>상봉역</b> (7호선·경의중앙선·경춘선) 1번/8번 출구 도보 약 6~7분</span>
+        </div>
+        <div class="guide-item">
+          <strong>버스로 오실 때</strong>
+          <span><b>망우역(중) · 망우역</b> 정류장 하차 후 도보 1분</span>
+        </div>
+        <div class="guide-item">
+          <strong>주차 안내</strong>
+          <span>건물 지하주차장(약 2,000대 수용, RV 가능) 이용 후 출차 시 주차 등록하면 무료예요.</span>
+        </div>
+        <div class="guide-item">
+          <strong>입구 찾는 꿀팁</strong>
+          <span>상봉 홈플러스·엔터식스 바로 옆 건물이에요! <b>세븐일레븐 옆 출입구</b>로 들어가 에스칼레이터 타고 내려오시면 바로 더아너스(B1)입니다.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="card lav">
+      <div class="tape lav"></div>
+      <h2 class="sec-title">마음 전하실 곳</h2>
+      <p class="sec-sub">계좌번호는 곧 업데이트할 예정이에요</p>
+      <div class="acc" id="accDad">
+        <button class="acc-head" type="button" data-acc="accDad">
+          <span>아빠 · 이지성 계좌번호</span>
+          <span>열기 ▾</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-row">
+            <span>추후 업데이트 예정 (임시)</span>
+            <button class="acc-copy" type="button" data-copy="임시 계좌 (추후 업데이트 예정)">복사</button>
+          </div>
+        </div>
+      </div>
+      <div class="acc" id="accMom">
+        <button class="acc-head" type="button" data-acc="accMom">
+          <span>엄마 · 이호경 계좌번호</span>
+          <span>열기 ▾</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-row">
+            <span>추후 업데이트 예정 (임시)</span>
+            <button class="acc-copy" type="button" data-copy="임시 계좌 (추후 업데이트 예정)">복사</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="card mint">
+      <div class="tape mint"></div>
+      <h2 class="sec-title">참석 여부 · 축하 한마디</h2>
+      <p class="sec-sub">지호에게 예쁜 덕담을 남겨 주세요</p>
+      <form class="form-stack" id="gbForm">
+        <input class="field" id="gbName" type="text" placeholder="성함 (예: 김지훈 삼촌)" maxlength="20" required>
+        <div class="rsvp-toggle">
+          <button class="rsvp-opt active" type="button" data-rsvp="참석">참석해요</button>
+          <button class="rsvp-opt" type="button" data-rsvp="마음으로 축하">마음으로 축하</button>
+        </div>
+        <select class="select" id="gbCount">
+          <option value="1명">인원: 1명</option>
+          <option value="2명">인원: 2명</option>
+          <option value="3명">인원: 3명</option>
+          <option value="4명 이상">인원: 4명 이상</option>
+        </select>
+        <textarea class="textarea" id="gbMsg" placeholder="지호의 첫돌을 축하하는 한마디!" maxlength="200" required></textarea>
+        <button class="btn primary" type="submit">메시지 남기기</button>
+      </form>
+      <div class="gb-list" id="gbList"></div>
+    </div>
+  </section>
+
+  <footer>
+    2027. 01. 23 · 지호의 첫 번째 생일에 만나요!
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 확대 보기">
+  <img id="lbImg" src="" alt="지호 사진 확대">
+  <div class="lb-cap" id="lbCap"></div>
+  <div class="lb-controls">
+    <button class="lb-btn" type="button" id="lbPrev">이전</button>
+    <button class="lb-btn" type="button" id="lbClose">닫기</button>
+    <button class="lb-btn" type="button" id="lbNext">다음</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  // Spawn pastel falling confetti
+  const cfLayer = document.getElementById("confetti");
+  const cfColors = ["#FF9EB5","#FFE066","#74C0FC","#8CE99A","#D0BFFF","#FFC078"];
+  for (let i = 0; i < 26; i++) {
+    const el = document.createElement("span");
+    el.className = "cf" + (i % 3 === 0 ? " circle" : "");
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.background = cfColors[i % cfColors.length];
+    el.style.animationDuration = (7 + Math.random() * 8) + "s";
+    el.style.animationDelay = (-Math.random() * 14) + "s";
+    cfLayer.appendChild(el);
+  }
+
+  // Toast
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+  }
+
+  // Safe copy fallback for mobile WebView
+  function copyText(text, label) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+    showToast(ok ? label : "텍스트를 길게 눌러 복사해 주세요");
+  }
+
+  // BGM
+  const bgm = document.getElementById("bgm");
+  const bgmBtn = document.getElementById("bgmBtn");
+  const bgmLabel = document.getElementById("bgmLabel");
+  const BGM_VOLUME = 0.85;
+  let userPaused = false;   // 사용자가 직접 「노래 끄기」를 누른 상태
+  let playPending = false;
+  function syncBgmUI() {
+    const on = !bgm.paused;
+    bgmBtn.classList.toggle("playing", on);
+    bgmLabel.textContent = on ? "노래 끄기" : "노래 켜기";
+  }
+  function prepareBgm() {
+    bgm.volume = BGM_VOLUME;
+    if (bgm.readyState === 0) {
+      try { bgm.load(); } catch (e) {}
+    }
+  }
+  function bgmErrorText(err) {
+    const name = (err && err.name) || "";
+    if (name === "NotAllowedError") return "화면을 한 번 톡 누른 뒤 「노래 켜기」를 눌러 주세요";
+    if (name === "NotSupportedError" || bgm.error) return "이 브라우저에서는 노래를 재생할 수 없어요 ㅠ";
+    return "노래를 틀지 못했어요 — 「노래 켜기」를 다시 눌러 주세요";
+  }
+  function startBgm() {
+    prepareBgm();
+    if (playPending) return Promise.resolve();
+    playPending = true;
+    let p;
+    try { p = bgm.play(); } catch (e) { playPending = false; return Promise.reject(e); }
+    if (p && typeof p.then === "function") {
+      return p.then(() => { playPending = false; syncBgmUI(); })
+              .catch((err) => { playPending = false; syncBgmUI(); throw err; });
+    }
+    playPending = false;
+    syncBgmUI();
+    return Promise.resolve();
+  }
+  // 페이지 아무 곳이나 처음 터치하면 자동으로 노래 시작 (BGM 버튼 자체 터치는 버튼 핸들러가 처리)
+  function autoStartBgm(e) {
+    if (userPaused || !bgm.paused) return;
+    if (e && e.target && bgmBtn.contains(e.target)) return;
+    startBgm().catch(() => {});
+  }
+  bgmBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (bgm.paused) {
+      userPaused = false;
+      startBgm().catch((err) => showToast(bgmErrorText(err)));
+    } else {
+      userPaused = true;
+      bgm.pause();
+      syncBgmUI();
+    }
+  });
+  ["pointerdown", "touchstart", "click", "keydown"].forEach((ev) => {
+    document.addEventListener(ev, autoStartBgm, { passive: true });
+  });
+  bgm.addEventListener("play", syncBgmUI);
+  bgm.addEventListener("pause", syncBgmUI);
+  bgm.addEventListener("error", () => {
+    syncBgmUI();
+    showToast("노래 파일을 불러오지 못했어요 — 새로고침해 주세요");
+  });
+  prepareBgm();
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add("in");
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // Hero Carousel
+  const slidesEl = document.getElementById("slides");
+  const dots = Array.from(document.querySelectorAll(".dot"));
+  const totalSlides = 3;
+  let curSlide = 0;
+  function goSlide(idx) {
+    curSlide = (idx + totalSlides) % totalSlides;
+    slidesEl.style.transform = `translateX(-${curSlide * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle("active", i === curSlide));
+  }
+  document.getElementById("heroPrev").addEventListener("click", () => goSlide(curSlide - 1));
+  document.getElementById("heroNext").addEventListener("click", () => goSlide(curSlide + 1));
+  dots.forEach((d) => d.addEventListener("click", () => goSlide(Number(d.dataset.i))));
+
+  let startX = 0;
+  const heroFrame = document.getElementById("heroFrame");
+  heroFrame.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  heroFrame.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) goSlide(curSlide + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // Calendar (Jan 2027)
+  const calGrid = document.getElementById("calGrid");
+  ["일","월","화","수","목","금","토"].forEach((d, i) => {
+    const el = document.createElement("div");
+    el.className = "cal-dow" + (i === 0 ? " sun" : i === 6 ? " sat" : "");
+    el.textContent = d;
+    calGrid.appendChild(el);
+  });
+  const firstDay = new Date(2027, 0, 1).getDay();
+  for (let i = 0; i < firstDay; i++) {
+    const blank = document.createElement("div");
+    blank.className = "cal-cell";
+    calGrid.appendChild(blank);
+  }
+  for (let day = 1; day <= 31; day++) {
+    const el = document.createElement("div");
+    const dow = (firstDay + day - 1) % 7;
+    el.className = "cal-cell" + (dow === 0 ? " sun" : dow === 6 ? " sat" : "");
+    if (day === 23) el.classList.add("party");
+    if (day === 24) el.classList.add("bday");
+    el.textContent = String(day);
+    calGrid.appendChild(el);
+  }
+
+  // Countdown
+  const target = new Date("2027-01-23T18:00:00+09:00").getTime();
+  function updateCountdown() {
+    const diff = Math.max(0, target - Date.now());
+    document.getElementById("dDays").textContent = String(Math.floor(diff / 86400000));
+    document.getElementById("dHours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+    document.getElementById("dMins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+    document.getElementById("dSecs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Gallery
+  const photos = [
+    { src: "img/g1-crown-bunny.jpg", cap: "토끼 인형이랑 꼬마 왕자 지호" },
+    { src: "img/g2-crown-bubble.jpg", cap: "비눗방울 잡는 진지한 손길" },
+    { src: "img/g3-market-pepper.jpg", cap: "파프리카 하나 들었어요!" },
+    { src: "img/g4-market-cart.jpg", cap: "지호마트 대파 장보기 출동" },
+    { src: "img/g5-millstone.jpg", cap: "맷돌 돌리는 싱글벙글 도령" },
+    { src: "img/g6-woodcutter.jpg", cap: "아련한 꼬마 나무꾼 지호" },
+    { src: "img/g7-beret.jpg", cap: "베레모 찰떡! 패셔니스타 지호" },
+    { src: "img/g8-salon.jpg", cap: "미용실 파마롤 원장님 웃음" },
+    { src: "img/g9-hwatu.jpg", cap: "올 한 해 광(光) 쓰리고 대박!" },
+  ];
+  const galGrid = document.getElementById("galGrid");
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  const lbCap = document.getElementById("lbCap");
+  let lbIdx = 0;
+  function openLb(i) {
+    lbIdx = (i + photos.length) % photos.length;
+    lbImg.src = photos[lbIdx].src;
+    lbCap.textContent = photos[lbIdx].cap;
+    lightbox.classList.add("open");
+  }
+  photos.forEach((p, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "gal-item";
+    btn.setAttribute("aria-label", p.cap);
+    const img = document.createElement("img");
+    img.src = p.src; img.alt = p.cap; img.loading = "lazy";
+    btn.appendChild(img);
+    btn.addEventListener("click", () => openLb(i));
+    galGrid.appendChild(btn);
+  });
+  document.getElementById("lbClose").addEventListener("click", () => lightbox.classList.remove("open"));
+  document.getElementById("lbPrev").addEventListener("click", () => openLb(lbIdx - 1));
+  document.getElementById("lbNext").addEventListener("click", () => openLb(lbIdx + 1));
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+
+  // Copy & accordion
+  document.getElementById("copyAddrBtn").addEventListener("click", () => {
+    copyText("서울특별시 중랑구 망우로 353 C동 지하1층 더아너스", "주소를 복사했어요!");
+  });
+  document.querySelectorAll(".acc-head").forEach((h) => {
+    h.addEventListener("click", () => document.getElementById(h.dataset.acc).classList.toggle("open"));
+  });
+  document.querySelectorAll(".acc-copy").forEach((b) => {
+    b.addEventListener("click", () => copyText(b.dataset.copy, "복사했어요!"));
+  });
+
+  // RSVP & Guestbook
+  let rsvpChoice = "참석";
+  document.querySelectorAll(".rsvp-opt").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      rsvpChoice = btn.dataset.rsvp;
+      document.querySelectorAll(".rsvp-opt").forEach((o) => o.classList.toggle("active", o === btn));
+    });
+  });
+  const gbList = document.getElementById("gbList");
+  const GB_PREFIX = "gb_entry_";
+  function renderGuestbook() {
+    gbList.innerHTML = "";
+    const items = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(GB_PREFIX)) {
+        try { items.push(JSON.parse(localStorage.getItem(k))); } catch (e) {}
+      }
+    }
+    items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    if (items.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "gb-item";
+      empty.style.textAlign = "center";
+      empty.style.color = "#8D766B";
+      empty.textContent = "첫 번째 축하 메시지를 남겨 주세요!";
+      gbList.appendChild(empty);
+      return;
+    }
+    items.forEach((it) => {
+      const box = document.createElement("div");
+      box.className = "gb-item";
+      const top = document.createElement("div");
+      top.className = "gb-top";
+      const name = document.createElement("span");
+      name.className = "gb-name";
+      name.textContent = it.name;
+      const badge = document.createElement("span");
+      badge.className = "gb-badge";
+      badge.textContent = it.rsvp === "참석" ? `참석 · ${it.count}` : "마음으로 축하";
+      top.appendChild(name); top.appendChild(badge);
+      const msg = document.createElement("p");
+      msg.className = "gb-msg";
+      msg.textContent = it.msg;
+      box.appendChild(top); box.appendChild(msg);
+      gbList.appendChild(box);
+    });
+  }
+  document.getElementById("gbForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("gbName").value.trim();
+    const msg = document.getElementById("gbMsg").value.trim();
+    const count = document.getElementById("gbCount").value;
+    if (!name || !msg) return;
+    try {
+      localStorage.setItem(GB_PREFIX + Date.now(), JSON.stringify({ name, msg, rsvp: rsvpChoice, count, ts: Date.now() }));
+      document.getElementById("gbName").value = "";
+      document.getElementById("gbMsg").value = "";
+      renderGuestbook();
+      showToast("축하 메시지가 저장됐어요!");
+    } catch (err) {
+      showToast("저장에 실패했어요");
+    }
+  });
+  renderGuestbook();
+})();
+</script>
+</body>
+</html>
