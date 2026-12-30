@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="color-scheme" content="light only">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#FFF7E8">
 <title>이지호 첫돌 잔치 초대장</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +31,8 @@
 */
 
 :root {
-  color-scheme: light only;
+  color-scheme: only light;
+  forced-color-adjust: none;
   --bg: #FFFBF2;
   --paper: #FFFFFF;
   --ink: #3A302B;
@@ -51,11 +54,19 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  color-scheme: only light;
+  background-color: #FFF7E8;
+  forced-color-adjust: none;
+}
 
 body {
   margin: 0;
-  background: linear-gradient(180deg, #FFF7E8 0%, #FFF1F6 32%, #EEF9FF 68%, #FFFBF2 100%);
+  color-scheme: only light;
+  forced-color-adjust: none;
+  background-color: #FFF7E8;
+  background-image: linear-gradient(180deg, #FFF7E8 0%, #FFF1F6 32%, #EEF9FF 68%, #FFFBF2 100%);
   color: var(--ink);
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
   line-height: 1.68;
@@ -111,11 +122,11 @@ body {
 /* Floating Music Button */
 .bgm-btn {
   position: fixed;
-  top: max(12px, env(safe-area-inset-top));
+  top: max(10px, env(safe-area-inset-top));
   right: max(12px, env(safe-area-inset-right));
   z-index: 60;
-  height: 44px;
-  padding: 0 14px;
+  height: 40px;
+  padding: 0 13px;
   border-radius: 999px;
   border: 2px solid #FFE0E9;
   background: rgba(255, 255, 255, 0.94);
@@ -160,9 +171,9 @@ body {
 }
 .hero-badge {
   text-align: center;
-  margin-bottom: 10px;
+  margin: 16px 0 10px;
   font-family: "Jua", sans-serif;
-  font-size: 15px;
+  font-size: 15.5px;
   color: #4A7FB5;
   letter-spacing: 0.02em;
 }
