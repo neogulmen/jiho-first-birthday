@@ -581,6 +581,27 @@ section { margin-top: 28px; }
   background: #FFF3BF; color: #3A302B; font-weight: 700;
 }
 .gb-msg { margin: 0; color: #4E433D; white-space: pre-wrap; }
+.gb-actions {
+  display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px;
+}
+.gb-act-btn {
+  border: 1.5px solid #D8E2EC; background: #FFFFFF; color: #5C504A;
+  font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 99px;
+  cursor: pointer; font-family: inherit;
+}
+.gb-act-btn.del { border-color: #E2C6C6; color: #8A5A5A; }
+.gb-edit-box { display: grid; gap: 8px; margin-top: 8px; }
+.gb-edit-box .field, .gb-edit-box .textarea, .gb-edit-box .select {
+  padding: 9px 11px; font-size: 13.5px;
+}
+.gb-edit-box .textarea { min-height: 70px; }
+.gb-pw-row { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
+.gb-pw-row .field { padding: 7px 10px; font-size: 13px; flex: 1; min-width: 0; }
+.gb-pw-msg { font-size: 12px; color: #9E5A5A; margin-top: 4px; font-weight: 600; }
+.gb-note {
+  font-size: 11.5px; color: #7C6E66; margin: 10px 2px 0; line-height: 1.45;
+  text-align: center;
+}
 
 footer {
   margin-top: 34px;
@@ -827,8 +848,10 @@ footer {
           <option value="4명 이상">인원: 4명 이상</option>
         </select>
         <textarea class="textarea" id="gbMsg" placeholder="지호의 첫돌을 축하하는 한마디!" maxlength="200" required></textarea>
+        <input class="field" id="gbPw" type="password" autocomplete="new-password" placeholder="수정·삭제용 비밀번호 (4자 이상)" minlength="4" maxlength="16" required>
         <button class="btn primary" type="submit">메시지 남기기</button>
       </form>
+      <p class="gb-note">비밀번호는 본인이 글을 수정·삭제할 때 사용돼요.</p>
       <div class="gb-list" id="gbList"></div>
     </div>
   </section>
@@ -1086,13 +1109,46 @@ footer {
   });
   const gbList = document.getElementById("gbList");
   const GB_PREFIX = "gb_entry_";
+  async function hashPw(pw) {
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode("jiho1st:" + pw));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    let h = 2166136261;
+    const s = "jiho1st:" + pw;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return "fnv_" + (h >>> 0).toString(16);
+  }
+  function cleanupLegacyTestEntry() {
+    const toRemove = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith(GB_PREFIX)) continue;
+      try {
+        const it = JSON.parse(localStorage.getItem(k));
+        const nm = (it.name || "").replace(/\s+/g, "");
+        const ms = (it.msg || "").trim().toLowerCase();
+        if (nm === "심보경이모" && ms === "test") toRemove.push(k);
+      } catch (e) {}
+    }
+    toRemove.forEach((k) => localStorage.removeItem(k));
+  }
+  cleanupLegacyTestEntry();
+
+  let activeActionKey = null;
+  let activeActionMode = null; // "verify-edit" | "verify-del" | "editing"
+
   function renderGuestbook() {
     gbList.innerHTML = "";
     const items = [];
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
       if (k && k.startsWith(GB_PREFIX)) {
-        try { items.push(JSON.parse(localStorage.getItem(k))); } catch (e) {}
+        try {
+          const parsed = JSON.parse(localStorage.getItem(k));
+          parsed._key = k;
+          items.push(parsed);
+        } catch (e) {}
       }
     }
     items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
@@ -1108,6 +1164,50 @@ footer {
     items.forEach((it) => {
       const box = document.createElement("div");
       box.className = "gb-item";
+      if (activeActionKey === it._key && activeActionMode === "editing") {
+        const editBox = document.createElement("div");
+        editBox.className = "gb-edit-box";
+        const en = document.createElement("input");
+        en.className = "field"; en.maxLength = 20; en.value = it.name || "";
+        const es = document.createElement("select");
+        es.className = "select";
+        [["참석","1명"],["참석","2명"],["참석","3명"],["참석","4명 이상"],["마음으로 축하","0명"]].forEach(([rv, cnt]) => {
+          const op = document.createElement("option");
+          op.value = rv + "|" + cnt;
+          op.textContent = rv === "참석" ? `참석 · ${cnt}` : "마음으로 축하";
+          if (it.rsvp === rv && (rv !== "참석" || it.count === cnt)) op.selected = true;
+          es.appendChild(op);
+        });
+        const em = document.createElement("textarea");
+        em.className = "textarea"; em.maxLength = 200; em.value = it.msg || "";
+        const act = document.createElement("div");
+        act.className = "gb-actions";
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button"; cancelBtn.className = "gb-act-btn"; cancelBtn.textContent = "취소";
+        cancelBtn.addEventListener("click", () => { activeActionKey = null; activeActionMode = null; renderGuestbook(); });
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button"; saveBtn.className = "gb-act-btn";
+        saveBtn.style.background = "#6BB6FF"; saveBtn.style.color = "#FFFFFF"; saveBtn.style.borderColor = "#6BB6FF";
+        saveBtn.textContent = "저장";
+        saveBtn.addEventListener("click", () => {
+          const newName = en.value.trim();
+          const newMsg = em.value.trim();
+          if (!newName || !newMsg) { showToast("이름과 내용을 입력해 주세요!"); return; }
+          const [newRsvp, newCount] = es.value.split("|");
+          const saved = Object.assign({}, it, { name: newName, msg: newMsg, rsvp: newRsvp, count: newCount, updatedAt: Date.now() });
+          delete saved._key;
+          localStorage.setItem(it._key, JSON.stringify(saved));
+          activeActionKey = null; activeActionMode = null;
+          renderGuestbook();
+          showToast("메시지를 수정했어요!");
+        });
+        act.appendChild(cancelBtn); act.appendChild(saveBtn);
+        editBox.appendChild(en); editBox.appendChild(es); editBox.appendChild(em); editBox.appendChild(act);
+        box.appendChild(editBox);
+        gbList.appendChild(box);
+        return;
+      }
+
       const top = document.createElement("div");
       top.className = "gb-top";
       const name = document.createElement("span");
@@ -1121,19 +1221,79 @@ footer {
       msg.className = "gb-msg";
       msg.textContent = it.msg;
       box.appendChild(top); box.appendChild(msg);
+
+      if (activeActionKey === it._key && (activeActionMode === "verify-edit" || activeActionMode === "verify-del")) {
+        const pwRow = document.createElement("div");
+        pwRow.className = "gb-pw-row";
+        const pwInput = document.createElement("input");
+        pwInput.type = "password"; pwInput.className = "field";
+        pwInput.placeholder = it.pwHash ? "작성 시 비밀번호 입력" : "비밀번호 없는 글 (바로 확인)";
+        const okBtn = document.createElement("button");
+        okBtn.type = "button"; okBtn.className = "gb-act-btn";
+        okBtn.style.background = activeActionMode === "verify-del" ? "#E8A2A2" : "#6BB6FF";
+        okBtn.style.color = "#FFFFFF";
+        okBtn.style.borderColor = "transparent";
+        okBtn.textContent = activeActionMode === "verify-del" ? "삭제 확인" : "확인";
+        const ccBtn = document.createElement("button");
+        ccBtn.type = "button"; ccBtn.className = "gb-act-btn"; ccBtn.textContent = "취소";
+        const errEl = document.createElement("div");
+        errEl.className = "gb-pw-msg";
+        ccBtn.addEventListener("click", () => { activeActionKey = null; activeActionMode = null; renderGuestbook(); });
+        okBtn.addEventListener("click", async () => {
+          if (it.pwHash) {
+            const h = await hashPw(pwInput.value);
+            if (h !== it.pwHash) { errEl.textContent = "비밀번호가 맞지 않아요!"; return; }
+          }
+          if (activeActionMode === "verify-del") {
+            localStorage.removeItem(it._key);
+            activeActionKey = null; activeActionMode = null;
+            renderGuestbook();
+            showToast("메시지를 삭제했어요!");
+          } else {
+            activeActionMode = "editing";
+            renderGuestbook();
+          }
+        });
+        pwRow.appendChild(pwInput); pwRow.appendChild(okBtn); pwRow.appendChild(ccBtn);
+        box.appendChild(pwRow); box.appendChild(errEl);
+      } else {
+        const actions = document.createElement("div");
+        actions.className = "gb-actions";
+        const editBtn = document.createElement("button");
+        editBtn.type = "button"; editBtn.className = "gb-act-btn"; editBtn.textContent = "수정";
+        editBtn.addEventListener("click", () => {
+          activeActionKey = it._key;
+          activeActionMode = it.pwHash ? "verify-edit" : "editing";
+          renderGuestbook();
+        });
+        const delBtn = document.createElement("button");
+        delBtn.type = "button"; delBtn.className = "gb-act-btn del"; delBtn.textContent = "삭제";
+        delBtn.addEventListener("click", () => {
+          activeActionKey = it._key;
+          activeActionMode = "verify-del";
+          renderGuestbook();
+        });
+        actions.appendChild(editBtn); actions.appendChild(delBtn);
+        box.appendChild(actions);
+      }
       gbList.appendChild(box);
     });
   }
-  document.getElementById("gbForm").addEventListener("submit", (e) => {
+  document.getElementById("gbForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = document.getElementById("gbName").value.trim();
     const msg = document.getElementById("gbMsg").value.trim();
+    const pw = document.getElementById("gbPw").value;
     const count = document.getElementById("gbCount").value;
     if (!name || !msg) return;
+    if (!pw || pw.length < 4) { showToast("비밀번호를 4자 이상 입력해 주세요!"); return; }
     try {
-      localStorage.setItem(GB_PREFIX + Date.now(), JSON.stringify({ name, msg, rsvp: rsvpChoice, count, ts: Date.now() }));
+      const pwHash = await hashPw(pw);
+      const ts = Date.now();
+      localStorage.setItem(GB_PREFIX + ts, JSON.stringify({ name, msg, rsvp: rsvpChoice, count, pwHash, ts }));
       document.getElementById("gbName").value = "";
       document.getElementById("gbMsg").value = "";
+      document.getElementById("gbPw").value = "";
       renderGuestbook();
       showToast("축하 메시지가 저장됐어요!");
     } catch (err) {
