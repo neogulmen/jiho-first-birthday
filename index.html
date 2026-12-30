@@ -1036,7 +1036,6 @@ footer {
     const dow = (firstDay + day - 1) % 7;
     el.className = "cal-cell" + (dow === 0 ? " sun" : dow === 6 ? " sat" : "");
     if (day === 23) el.classList.add("party");
-    if (day === 24) el.classList.add("bday");
     el.textContent = String(day);
     calGrid.appendChild(el);
   }
