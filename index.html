@@ -1040,7 +1040,7 @@ section[id], header[id] { scroll-margin-top: 10px; }
   margin: 0 0 10px;
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 30px;
+  font-size: clamp(24px, 7.4vw, 30px);
   letter-spacing: 0.06em;
   color: var(--navy);
 }
@@ -1212,8 +1212,10 @@ section[id], header[id] { scroll-margin-top: 10px; }
   box-shadow: 0 10px 22px rgba(96, 72, 40, 0.1);
 }
 .dj-head { text-align: center; margin-bottom: 12px; padding: 0 8px; }
+.dj-head .seal.inline { display: inline-flex; vertical-align: middle; margin-right: 5px; }
 .dj-title {
   display: inline-flex;
+  vertical-align: middle;
   align-items: center;
   gap: 7px;
   margin: 0;
@@ -2073,7 +2075,7 @@ section[id], header[id] { scroll-margin-top: 10px; }
     <button class="lb-close" type="button" id="lbClose" aria-label="사진 닫기">✕</button>
   </div>
   <button class="lb-arrow prev" type="button" id="lbPrev" aria-label="이전 사진">‹</button>
-  <img id="lbImg" src="" alt="지호 사진 확대">
+  <img id="lbImg" alt="지호 사진 확대">
   <button class="lb-arrow next" type="button" id="lbNext" aria-label="다음 사진">›</button>
   <div class="lb-cap" id="lbCap"></div>
 </div>
