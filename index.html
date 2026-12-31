@@ -733,23 +733,41 @@ section { margin-top: 26px; }
 .guide-item span { color: #4E433D; }
 
 /* ============ 마음 전하실 곳 ============ */
-.acc { border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 10px; background: #FFFDF6; }
+.acc { border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 12px; background: #FFFDF6; box-shadow: 0 2px 0 rgba(200, 155, 75, 0.16); }
 .acc-head {
-  width: 100%; height: 50px; padding: 0 16px;
+  width: 100%; height: 52px; padding: 0 16px;
   background: #F7EFD9; border: none; color: var(--navy);
   font-family: var(--round); font-size: 16px;
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
   cursor: pointer;
 }
+.acc-who { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.acc-toggle { font-size: 12.5px; color: var(--muted); font-family: var(--sans); flex: none; }
+.acc-bank {
+  display: inline-flex; align-items: center; height: 21px; padding: 0 8px;
+  border-radius: 99px; font-family: var(--sans); font-size: 11.5px; font-weight: 700;
+  letter-spacing: 0.01em; border: 1px solid transparent; white-space: nowrap; flex: none;
+}
+.acc-bank.toss { background: #E8F2FF; color: #1F63C7; border-color: #BED9FF; }
+.acc-bank.kakao { background: #FEE500; color: #3A2415; border-color: #E9D200; }
 .acc-body { display: none; padding: 14px 16px; background: #FFFDF6; font-size: 14px; color: var(--ink); }
 .acc.open .acc-body { display: block; }
 .acc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; user-select: text; }
+.acc-num {
+  font-family: var(--serif); font-weight: 700; font-size: 18px; letter-spacing: 0.03em;
+  color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap;
+  -webkit-user-select: all; user-select: all;
+}
 .acc-copy {
-  height: 36px; padding: 0 12px;
+  height: 40px; padding: 0 15px; min-width: 64px;
   border-radius: 10px; border: 1.5px solid var(--ochre);
   background: #FFF9EA; color: var(--navy);
-  font-family: var(--round); font-size: 13.5px; cursor: pointer; white-space: nowrap;
+  font-family: var(--round); font-size: 14px; cursor: pointer; white-space: nowrap;
+  transition: transform .12s ease, background .15s ease, color .15s ease, border-color .15s ease;
 }
+.acc-copy:active { transform: scale(0.95); }
+.acc-copy.copied { background: var(--green); border-color: var(--green); color: #FFFBF0; }
+.acc-note { margin: 4px 2px 0; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.5; }
 
 /* ============ 참석 여부 · 방명록 ============ */
 .form-stack { display: flex; flex-direction: column; gap: 10px; }
@@ -1273,31 +1291,32 @@ footer .seal { position: static; transform: rotate(-3deg); }
       <div class="tape ochre"></div>
       <span class="seal" aria-hidden="true">돌</span>
       <h2 class="sec-title">마음 전하실 곳</h2>
-      <p class="sec-sub">계좌번호는 곧 업데이트할 예정이에요</p>
-      <div class="acc" id="accDad">
-        <button class="acc-head" type="button" data-acc="accDad">
-          <span>아빠 · 김호경 계좌번호</span>
-          <span>열기 ▾</span>
+      <p class="sec-sub">축하의 마음을 전하실 분들을 위한 계좌예요</p>
+      <div class="acc open" id="accDad">
+        <button class="acc-head" type="button" data-acc="accDad" aria-expanded="true">
+          <span class="acc-who">아빠 · 김호경 <span class="acc-bank toss">토스뱅크</span></span>
+          <span class="acc-toggle" aria-hidden="true">접기 ▴</span>
         </button>
         <div class="acc-body">
           <div class="acc-row">
-            <span>추후 업데이트 예정 (임시)</span>
-            <button class="acc-copy" type="button" data-copy="임시 계좌 (추후 업데이트 예정)">복사</button>
+            <span class="acc-num" id="accDadNum">1001-3509-5940</span>
+            <button class="acc-copy" type="button" data-copy="100135095940" aria-label="아빠 김호경 토스뱅크 계좌번호 1001-3509-5940 숫자만 복사">복사</button>
           </div>
         </div>
       </div>
-      <div class="acc" id="accMom">
-        <button class="acc-head" type="button" data-acc="accMom">
-          <span>엄마 · 이지성 계좌번호</span>
-          <span>열기 ▾</span>
+      <div class="acc open" id="accMom">
+        <button class="acc-head" type="button" data-acc="accMom" aria-expanded="true">
+          <span class="acc-who">엄마 · 이지성 <span class="acc-bank kakao">카카오뱅크</span></span>
+          <span class="acc-toggle" aria-hidden="true">접기 ▴</span>
         </button>
         <div class="acc-body">
           <div class="acc-row">
-            <span>추후 업데이트 예정 (임시)</span>
-            <button class="acc-copy" type="button" data-copy="임시 계좌 (추후 업데이트 예정)">복사</button>
+            <span class="acc-num" id="accMomNum">3333-08-8806641</span>
+            <button class="acc-copy" type="button" data-copy="3333088806641" aria-label="엄마 이지성 카카오뱅크 계좌번호 3333-08-8806641 숫자만 복사">복사</button>
           </div>
         </div>
       </div>
+      <p class="acc-note">복사 버튼을 누르면 계좌번호 숫자만 복사돼요</p>
     </div>
   </section>
 
@@ -1371,20 +1390,35 @@ footer .seal { position: static; transform: rotate(-3deg); }
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
   }
 
-  // Safe copy fallback for mobile WebView
-  function copyText(text, label) {
+  // 클립보드 복사: Clipboard API 우선 → 구형/인앱 브라우저는 textarea+execCommand 폴백
+  function copyWithTextarea(text) {
     const ta = document.createElement("textarea");
     ta.value = text;
     ta.setAttribute("readonly", "");
     ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
+    ta.style.fontSize = "16px";
     ta.style.opacity = "0";
     document.body.appendChild(ta);
+    ta.focus({ preventScroll: true });
     ta.select();
     ta.setSelectionRange(0, text.length);
     let ok = false;
     try { ok = document.execCommand("copy"); } catch (e) {}
     ta.remove();
+    return ok;
+  }
+  async function copyToClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    }
+    return copyWithTextarea(text);
+  }
+  async function copyText(text, label) {
+    const ok = await copyToClipboard(text);
     showToast(ok ? label : "텍스트를 길게 눌러 복사해 주세요");
+    return ok;
   }
 
   // BGM
@@ -1567,10 +1601,35 @@ footer .seal { position: static; transform: rotate(-3deg); }
     copyText("서울특별시 중랑구 망우로 353 C동 지하1층 더아너스", "주소를 복사했어요!");
   });
   document.querySelectorAll(".acc-head").forEach((h) => {
-    h.addEventListener("click", () => document.getElementById(h.dataset.acc).classList.toggle("open"));
+    const box = document.getElementById(h.dataset.acc);
+    const tg = h.querySelector(".acc-toggle");
+    const sync = () => {
+      const open = box.classList.contains("open");
+      h.setAttribute("aria-expanded", open ? "true" : "false");
+      if (tg) tg.textContent = open ? "접기 ▴" : "열기 ▾";
+    };
+    sync();
+    h.addEventListener("click", () => { box.classList.toggle("open"); sync(); });
   });
   document.querySelectorAll(".acc-copy").forEach((b) => {
-    b.addEventListener("click", () => copyText(b.dataset.copy, "복사했어요!"));
+    b.addEventListener("click", async () => {
+      const digits = (b.dataset.copy || "").replace(/\D/g, "");
+      if (!digits) return;
+      const ok = await copyToClipboard(digits);
+      if (!ok) {
+        showToast("복사가 안 됐어요 — 계좌번호를 길게 눌러 복사해 주세요");
+        return;
+      }
+      showToast("계좌번호가 복사되었어요 (번호만)");
+      if (!b.dataset.label) b.dataset.label = b.textContent;
+      b.textContent = "복사됨!";
+      b.classList.add("copied");
+      clearTimeout(b._copyTimer);
+      b._copyTimer = setTimeout(() => {
+        b.textContent = b.dataset.label;
+        b.classList.remove("copied");
+      }, 1600);
+    });
   });
 
   // ===== 실시간 방명록 (Google Apps Script 웹앱 API) =====
