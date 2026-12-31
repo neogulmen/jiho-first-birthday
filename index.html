@@ -902,9 +902,676 @@ footer .seal { position: static; transform: rotate(-3deg); }
   .pt, .fly, .fly .bob, .magpie .wing, .crane .wing, .bfly .wl, .bfly .wr { animation: none !important; }
   .fly-layer { display: none; }
 }
+
+/* ================================================================
+   ✨ 전래동화 컨셉츄얼 업그레이드
+   두루마리 인트로 · 반딧불이 · 챕터 배지 · 지호 소개 카드 ·
+   민화 돌잡이 카드 · 라이트박스 · .ics 저장 · 하단 퀵바
+   ================================================================ */
+
+body { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+body.intro-open { overflow: hidden; }
+body.lb-open { overflow: hidden; }
+section[id], header[id] { scroll-margin-top: 10px; }
+
+/* ---------- 은은한 금빛 반딧불이 ---------- */
+.firefly-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+.ff {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF1BE 0%, #F2C96B 45%, rgba(242, 201, 107, 0) 72%);
+  box-shadow: 0 0 12px 3px rgba(242, 201, 107, 0.5);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: fireflyFloat var(--dur, 12s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes fireflyFloat {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.8); }
+  18% { opacity: 0.6; }
+  50% { opacity: 0.92; transform: translate3d(calc(var(--dx, 30px) * 0.5), calc(var(--dy, -24px) * 0.5), 0) scale(1.08); }
+  78% { opacity: 0.35; }
+  100% { opacity: 0; transform: translate3d(var(--dx, 30px), var(--dy, -24px), 0) scale(0.85); }
+}
+
+/* ---------- 📜 두루마리 · [돌] 낙인 오프닝 ---------- */
+.scroll-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.scroll-intro.done { display: none !important; }
+.scroll-intro.opening { pointer-events: none; }
+.si-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background-color: #f7efdc;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.32 0 0 0 0 0.18 0 0 0 0.10 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg, rgba(160, 130, 80, 0.05) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(90deg, rgba(160, 130, 80, 0.04) 0 1px, transparent 1px 11px);
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.25, 1);
+  will-change: transform;
+  box-shadow: 0 0 34px rgba(60, 40, 10, 0.16);
+}
+.si-half.si-top { top: 0; z-index: 1; }
+.si-half.si-bottom { bottom: 0; z-index: 2; }
+.si-rod {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #8a6237 0%, #c79a5e 35%, #a5794a 65%, #6d4a28 100%);
+  box-shadow: 0 3px 8px rgba(40, 25, 10, 0.35);
+}
+.si-top .si-rod { top: 12px; }
+.si-bottom .si-rod { bottom: 12px; }
+.scroll-intro.opening .si-half.si-top { transform: translate3d(0, -102%, 0); }
+.scroll-intro.opening .si-half.si-bottom { transform: translate3d(0, 102%, 0); }
+
+.si-center {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  transition: opacity 0.4s ease, transform 0.55s ease;
+}
+.scroll-intro.opening .si-center { opacity: 0; transform: scale(1.03); }
+.si-skip {
+  position: absolute;
+  z-index: 6;
+  top: max(12px, env(safe-area-inset-top));
+  right: 14px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(30, 53, 86, 0.35);
+  background: rgba(255, 251, 240, 0.72);
+  color: var(--navy);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.si-skip:active { transform: scale(0.95); }
+.si-seal {
+  width: 62px;
+  height: 62px;
+  border-radius: 12px;
+  background: #B8472F;
+  color: #FFF6E6;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0;
+  box-shadow: inset 0 0 0 3px rgba(255, 246, 230, 0.55), 0 8px 20px rgba(150, 50, 30, 0.3);
+  transform: rotate(-3deg);
+  margin-bottom: 20px;
+}
+.si-kicker {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 13.5px;
+  letter-spacing: 0.14em;
+  color: var(--green);
+}
+.si-title {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+}
+.si-date {
+  margin: 0 0 4px;
+  font-family: var(--round);
+  font-size: 19px;
+  color: var(--ink);
+}
+.si-place {
+  margin: 0 0 26px;
+  font-family: var(--serif);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.si-open {
+  height: 52px;
+  padding: 0 30px;
+  border-radius: 999px;
+  border: none;
+  background: var(--navy);
+  color: #FFF9EA;
+  font-family: var(--round);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(30, 53, 86, 0.3);
+}
+.si-open:active { transform: scale(0.96); }
+.si-hint {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- 📖 챕터 배지 ---------- */
+.chap-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 0 0 9px;
+}
+.chap-badge::before,
+.chap-badge::after {
+  content: "";
+  width: 30px;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(200, 155, 75, 0), var(--ochre));
+  border-radius: 2px;
+}
+.chap-badge::after { transform: scaleX(-1); }
+.chap-no {
+  display: inline-flex;
+  align-items: center;
+  height: 27px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #FFF9EA;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 0.18em;
+  box-shadow: 0 3px 8px rgba(30, 53, 86, 0.18);
+}
+
+/* ---------- 제2장 · 지호를 소개하오 (업그레이드) ---------- */
+.profile-frame { position: relative; display: inline-block; }
+.profile-seal {
+  position: absolute;
+  right: -8px;
+  bottom: 8px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #D07A52;
+  color: #FFF6E6;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0;
+  transform: rotate(-8deg);
+  box-shadow: inset 0 0 0 2px rgba(255, 246, 230, 0.55), 0 4px 10px rgba(96, 72, 40, 0.2);
+}
+.profile-name {
+  margin: 14px 0 2px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 0.14em;
+  color: var(--navy);
+}
+.profile-tagline {
+  margin: 0 0 11px;
+  font-family: var(--hand);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--green);
+}
+.profile-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.p-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.p-badge.b1 { background: #E8F0F8; color: #1E3556; border-color: #B9CDE2; }
+.p-badge.b2 { background: #FBEDE0; color: #8A4B2A; border-color: #EBCDB5; }
+.p-badge.b3 { background: #FAF1D8; color: #7A5A1E; border-color: #E5D29B; }
+.p-badge.b4 { background: #EAEFE7; color: #2F5A4E; border-color: #C2D2C2; }
+.p-item.c3 .p-val { font-size: 16px; }
+.snake-point {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #F1F5FA;
+  border: 1px dashed #B9CDE2;
+}
+.snake-art {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #FFFBF0;
+  border: 1.5px solid #B9CDE2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.snake-art svg { width: 54px; height: 54px; display: block; }
+.snake-label {
+  font-family: var(--round);
+  font-size: 15px;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+.snake-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #3A4A5E;
+}
+
+/* ---------- 🎴 돌잡이 예측 카드 (민화 4×2 미니 섹션) ---------- */
+.dj-section { margin-top: 26px; }
+.dj-wrap {
+  background: rgba(255, 251, 240, 0.84);
+  border: 1.5px dashed #D2BE97;
+  border-radius: 20px;
+  padding: 18px 10px 14px;
+  box-shadow: 0 10px 22px rgba(96, 72, 40, 0.1);
+}
+.dj-head { text-align: center; margin-bottom: 12px; padding: 0 8px; }
+.dj-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 21.5px;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+}
+.dj-sub {
+  margin: 4px 0 0;
+  font-family: var(--serif);
+  font-size: 13.5px;
+  color: var(--green);
+}
+.dj-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+.dj-card {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border: none;
+  padding: 0;
+  background: transparent;
+  perspective: 900px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.dj-card:focus-visible { outline: 3px solid rgba(30, 53, 86, 0.5); outline-offset: 2px; border-radius: 12px; }
+.dj-inner {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.3, 0.9, 0.3, 1);
+  transition-delay: var(--dj-delay, 0ms);
+}
+.dj-grid.flipped .dj-inner { transform: rotateY(180deg); }
+.dj-grid:not(.flipped) .dj-card:active .dj-inner { transform: scale(0.95); }
+.dj-face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.dj-front {
+  background: #F7EFDC;
+  border: 1.5px solid #D9C7A3;
+  box-shadow: 0 3px 8px rgba(96, 72, 40, 0.12);
+}
+.dj-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.dj-label {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: rgba(255, 251, 240, 0.9);
+  border: 1px solid rgba(200, 155, 75, 0.4);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--navy);
+  white-space: nowrap;
+}
+.dj-back {
+  transform: rotateY(180deg);
+  background: #FFF9EA;
+  border: 1.5px solid #D9C7A3;
+  color: var(--navy);
+  gap: 1px;
+  padding: 3px 2px;
+}
+.dj-back-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--muted);
+  text-align: center;
+}
+.dj-count {
+  font-family: var(--round);
+  font-size: 12px;
+  line-height: 1.1;
+  color: var(--navy);
+  white-space: nowrap;
+}
+.dj-count b { font-size: 19px; font-weight: 400; }
+.dj-stamp {
+  display: none;
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  padding: 2px 4px;
+  border-radius: 5px;
+  background: #C14B36;
+  color: #FFF6E6;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 8.5px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  transform: rotate(7deg);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 246, 230, 0.55), 0 2px 5px rgba(120, 40, 25, 0.3);
+}
+.dj-card.chosen .dj-stamp { display: inline-flex; }
+.dj-card.chosen .dj-back {
+  background: #FFF4D6;
+  border-color: #C89B4B;
+  box-shadow: inset 0 0 0 2px rgba(200, 155, 75, 0.85), 0 6px 14px rgba(200, 155, 75, 0.32);
+}
+.dj-status {
+  margin: 11px 4px 0;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.dj-status b {
+  color: var(--navy);
+  font-family: var(--round);
+  font-weight: 400;
+  font-size: 14px;
+}
+.dj-status .dj-done { color: #B5533C; font-weight: 800; }
+@media (max-width: 390px) {
+  .dj-grid { gap: 5px; }
+  .dj-head { margin-bottom: 10px; }
+  .dj-sub { font-size: 12.5px; }
+  .dj-label { font-size: 10px; padding: 0 5px; }
+  .dj-back-name { font-size: 9.5px; }
+  .dj-count b { font-size: 17px; }
+}
+
+/* ---------- 🖼️ 라이트박스 업그레이드 ---------- */
+.lightbox {
+  z-index: 160;
+  padding: 0;
+  background-color: rgba(34, 25, 16, 0.95);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.45 0 0 0 0 0.25 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.lb-top {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  pointer-events: none;
+}
+.lb-counter {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 155, 75, 0.55);
+  background: rgba(255, 251, 240, 0.12);
+  color: #F7EFDC;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+}
+.lb-close {
+  pointer-events: auto;
+  position: absolute;
+  right: 12px;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ochre);
+  background: rgba(255, 251, 240, 0.14);
+  color: #FFF6E2;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lb-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ochre);
+  background: rgba(255, 251, 240, 0.14);
+  color: #FFF6E2;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+.lb-arrow.prev { left: 8px; }
+.lb-arrow.next { right: 8px; }
+.lb-close:active, .lb-arrow:active { transform: scale(0.93); }
+.lb-arrow:active { transform: translateY(-50%) scale(0.93); }
+.lightbox img {
+  max-width: min(88vw, 520px);
+  max-height: 70vh;
+  border-radius: 14px;
+  border: 4px solid #FFFBF0;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.lightbox .lb-cap {
+  margin-top: 14px;
+  padding: 0 16px calc(16px + env(safe-area-inset-bottom));
+  font-size: 20px;
+}
+
+/* ---------- 🗓️ 캘린더 저장(.ics) · 지도 버튼 ---------- */
+.ics-btn {
+  width: 100%;
+  height: 46px;
+  margin-top: 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--ochre);
+  background: #FFFBF0;
+  color: var(--navy);
+  font-family: var(--round);
+  font-size: 15.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(200, 155, 75, 0.22);
+  transition: transform 0.12s ease;
+}
+.ics-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ics-btn:active { transform: scale(0.97); }
+.btn-row.two { grid-template-columns: repeat(2, 1fr); margin-top: 8px; }
+.btn.tmap { background: #E9EEF8; color: #123A8C; border-color: #B9C8E4; }
+
+/* ---------- 제5장 방명록 카드 ---------- */
+.gb-card { margin-top: 16px; }
+
+/* ---------- 🧭 하단 고정 미니 퀵바 ---------- */
+.quickbar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(100%, 520px);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  background: rgba(251, 244, 228, 0.86);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  backdrop-filter: blur(12px) saturate(1.15);
+  border-top: 1.5px solid rgba(200, 155, 75, 0.5);
+  border-left: 1px solid rgba(200, 155, 75, 0.18);
+  border-right: 1px solid rgba(200, 155, 75, 0.18);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -8px 24px rgba(96, 72, 40, 0.14);
+  z-index: 110;
+}
+.quickbar a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: color 0.18s ease, background 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.quickbar a svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.quickbar a:active { transform: scale(0.95); }
+.quickbar a.active {
+  color: var(--navy);
+  background: rgba(200, 155, 75, 0.18);
+}
+.quickbar a.active svg { stroke: var(--navy); }
+
+/* 토스트는 퀵바 위로 */
+.toast { bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 260; }
+
+/* ---------- 모션 최소화 존중 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .ff, .pt, .fly, .fly .bob, .magpie .wing, .crane .wing, .bfly .wl, .bfly .wr { animation: none !important; }
+  .firefly-layer, .fly-layer, .petal-layer { display: none !important; }
+  .dj-inner { transition: none !important; }
+  .si-half, .si-center { transition: none !important; }
+  .scroll-intro.opening .si-center { opacity: 0; }
+}
+
 </style>
 </head>
-<body>
+<body class="intro-open">
+
+<!-- 📜 오프닝 두루마리 · [돌] 낙인 인트로 -->
+<div class="scroll-intro" id="scrollIntro" role="dialog" aria-modal="true" aria-label="김지호 첫돌전 두루마리">
+  <div class="si-half si-top" aria-hidden="true"><div class="si-rod"></div></div>
+  <div class="si-half si-bottom" aria-hidden="true"><div class="si-rod"></div></div>
+  <button class="si-skip" id="siSkip" type="button">건너뛰기</button>
+  <div class="si-center" id="siCenter">
+    <div class="si-seal" aria-hidden="true">돌</div>
+    <p class="si-kicker">한지 두루마리를 펼쳐 주세요</p>
+    <h1 class="si-title">제1권 · 김지호 첫돌전</h1>
+    <p class="si-date">2027.01.23 (토) 저녁 6시</p>
+    <p class="si-place">서울 중랑구 망우로 353 C동 지하1층 더아너스</p>
+    <button class="si-open" id="siOpen" type="button">두루마리 펼치기</button>
+    <p class="si-hint">화면을 톡 눌러도 펼쳐져요 · 가야금 생일 노래가 함께 흘러요</p>
+  </div>
+</div>
+
+<div class="firefly-layer" id="fireflies" aria-hidden="true"></div>
+
 
 <div class="petal-layer" id="petals" aria-hidden="true"></div>
 
@@ -1058,7 +1725,7 @@ footer .seal { position: static; transform: rotate(-3deg); }
   <span id="bgmLabel">노래 켜기</span>
 </button>
 
-<header class="hero">
+<header class="hero" id="home">
   <div class="hero-badge"><span class="seal inline" aria-hidden="true">돌</span>경사 났네, 경사 났어! 지호의 첫돌잔치</div>
   <div class="hero-stage">
     <div class="hero-birds" aria-hidden="true">
@@ -1160,11 +1827,13 @@ footer .seal { position: static; transform: rotate(-3deg); }
 </header>
 
 <main class="wrap">
-  <section class="reveal">
+  <!-- ══════════ 제1장 · 잔치에 부르오 ══════════ -->
+  <section class="reveal" id="ch1">
     <div class="card">
       <div class="tape"></div>
       <span class="seal" aria-hidden="true">돌</span>
-      <h2 class="sec-title">초대합니다</h2>
+      <div class="chap-badge"><span class="chap-no">제1장</span></div>
+      <h2 class="sec-title">잔치에 부르오</h2>
       <p class="greeting-text">큰 기쁨으로 저희에게 온 지호가
 어느덧 첫 번째 생일을 맞았습니다.
 
@@ -1185,13 +1854,26 @@ footer .seal { position: static; transform: rotate(-3deg); }
     </div>
   </section>
 
-  <section class="reveal">
+  <!-- ══════════ 제2장 · 지호를 소개하오 ══════════ -->
+  <section class="reveal" id="ch2">
     <div class="card ochre">
       <div class="tape ochre"></div>
       <span class="seal" aria-hidden="true">돌</span>
-      <h2 class="sec-title">지호를 소개해요</h2>
+      <div class="chap-badge"><span class="chap-no">제2장</span></div>
+      <h2 class="sec-title">지호를 소개하오</h2>
       <div class="profile-hero">
-        <img class="profile-photo" src="img/profile-jiho.jpg" alt="왕관 쓰고 방긋 웃는 김지호 프로필 사진">
+        <div class="profile-frame">
+          <img class="profile-photo" src="img/profile-jiho.jpg" alt="왕관 쓰고 방긋 웃는 김지호 프로필 사진">
+          <span class="profile-seal" aria-hidden="true">첫돌</span>
+        </div>
+        <h3 class="profile-name">김지호</h3>
+        <p class="profile-tagline">맛있는 걸 먹을 때 제일 행복한, 우리 아기 도령</p>
+        <div class="profile-badges">
+          <span class="p-badge b1">을사년 푸른 뱀띠</span>
+          <span class="p-badge b2">2026.01.24 생</span>
+          <span class="p-badge b3">맛있으면 행복</span>
+          <span class="p-badge b4">금세 웃는 아이</span>
+        </div>
       </div>
       <div class="profile-grid">
         <div class="p-item c1">
@@ -1200,11 +1882,11 @@ footer .seal { position: static; transform: rotate(-3deg); }
         </div>
         <div class="p-item c2">
           <div class="p-label">생일</div>
-          <div class="p-val">2026. 01. 24</div>
+          <div class="p-val">2026. 01. 24 (토)</div>
         </div>
         <div class="p-item c3">
           <div class="p-label">띠</div>
-          <div class="p-val">을사년 뱀띠</div>
+          <div class="p-val">을사년 푸른 뱀띠</div>
         </div>
         <div class="p-item c4">
           <div class="p-label">취미 · 특기</div>
@@ -1215,43 +1897,74 @@ footer .seal { position: static; transform: rotate(-3deg); }
           <p class="p-desc">처음엔 살짝 수줍지만 사람을 좋아해<br>금세 웃어 보이는 따뜻한 아이예요.</p>
         </div>
       </div>
+      <div class="snake-point">
+        <div class="snake-art" aria-hidden="true">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 57 C26 69 54 69 62 56 C70 43 59 29 45 31 C33 33 29 45 37 52 C43 57 53 54 52 45 C51 40 46 38 42 40" stroke="#1E3556" stroke-width="10"/>
+              <path d="M17 57 C26 69 54 69 62 56 C70 43 59 29 45 31 C33 33 29 45 37 52 C43 57 53 54 52 45 C51 40 46 38 42 40" stroke="#7FA9D4" stroke-width="5.5"/>
+            </g>
+            <circle cx="16" cy="55" r="8" fill="#7FA9D4" stroke="#1E3556" stroke-width="2.6"/>
+            <circle cx="13" cy="52.5" r="1.8" fill="#1B1A1F"/>
+            <path d="M9.5 57.5 L2 59.5 M9.5 59 L3.5 63.5" stroke="#D8443B" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M44 38 C46 35 50 35 52 37 M49 45 C51 43 55 43 57 45" stroke="#E7F1FB" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="snake-copy">
+          <div class="snake-label">탄생 포인트 · 을사년 푸른 뱀띠</div>
+          <p class="snake-desc">2026년 1월 24일, 푸른 뱀의 기운을 받고 태어났어요. 슬기롭고 씩씩한 아이로 무럭무럭 자라길!</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="reveal">
+  <!-- ══════════ 미니 섹션 · 돌잡이 예측 카드 (챕터 큰 제목 아님) ══════════ -->
+  <section class="reveal dj-section" id="doljabi" aria-labelledby="djTitle">
+    <div class="dj-wrap">
+      <div class="dj-head">
+        <span class="seal inline" aria-hidden="true">돌</span>
+        <h2 class="dj-title" id="djTitle">돌잡이 내기</h2>
+        <p class="dj-sub">지호가 무엇을 잡을지, 한 장만 골라 예측해 보세요!</p>
+      </div>
+      <div class="dj-grid" id="djGrid"></div>
+      <p class="dj-status" id="djStatus" aria-live="polite">한 번 고르면 바꿀 수 없어요 · 카드를 톡 누르면 8장이 모두 뒤집혀요</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 제3장 · 열두 달 그림첩 ══════════ -->
+  <section class="reveal" id="gallery">
+    <div class="card">
+      <div class="tape apricot"></div>
+      <span class="seal" aria-hidden="true">돌</span>
+      <div class="chap-badge"><span class="chap-no">제3장</span></div>
+      <h2 class="sec-title">열두 달 그림첩</h2>
+      <p class="sec-sub">사진을 톡 눌러 크게 보세요 · 좌우로 넘길 수 있어요</p>
+      <div class="gal-grid" id="galGrid"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 제4장 · 잔칫날 길안내 ══════════ -->
+  <section class="reveal" id="venue">
     <div class="card blue">
       <div class="tape blue"></div>
       <span class="seal" aria-hidden="true">돌</span>
-      <h2 class="sec-title">언제 만나나요?</h2>
+      <div class="chap-badge"><span class="chap-no">제4장</span></div>
+      <h2 class="sec-title">잔칫날 길안내</h2>
       <p class="sec-sub">2027년 1월 23일 (토) 저녁 6시</p>
       <div class="dday-bar">
         <div class="dday-box"><div class="dday-num" id="dDays">--</div><div class="dday-unit">일</div></div>
-        <div class="dday-box"><div class="dday-num" id="dHours">--</div><div class="dday-unit">시간</div></div>
+        <div class="dday-box"><div class="dday-num" id="dHours">--</div><div class="dday-unit">시</div></div>
         <div class="dday-box"><div class="dday-num" id="dMins">--</div><div class="dday-unit">분</div></div>
         <div class="dday-box"><div class="dday-num" id="dSecs">--</div><div class="dday-unit">초</div></div>
       </div>
       <div class="cal-head">2027년 1월</div>
       <div class="cal-grid" id="calGrid"></div>
       <p class="cal-note">2027년 1월 23일 (토)<br>저녁 6시에 만나요!</p>
-    </div>
-  </section>
-
-  <section class="reveal">
-    <div class="card">
-      <div class="tape apricot"></div>
-      <span class="seal" aria-hidden="true">돌</span>
-      <h2 class="sec-title">지호의 순간들</h2>
-      <p class="sec-sub">사진을 톡 눌러 크게 보세요</p>
-      <div class="gal-grid" id="galGrid"></div>
-    </div>
-  </section>
-
-  <section class="reveal">
-    <div class="card green">
-      <div class="tape green"></div>
-      <span class="seal" aria-hidden="true">돌</span>
-      <h2 class="sec-title">오시는 길</h2>
-      <iframe class="map-frame" src="https://maps.google.com/maps?q=37.5981008,127.0905139&amp;z=16&amp;output=embed" title="더아너스 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <button class="ics-btn" id="icsBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5 H20.5"/><path d="M8 3.5 V6.5 M16 3.5 V6.5"/><path d="M12 12 V17 M9.5 14.5 H14.5"/></svg>
+        달력에 저장 (.ics)
+      </button>
+      <iframe class="map-frame" src="https://maps.google.com/maps?q=37.5981008,127.0905139&amp;z=16&amp;output=embed" title="더아너스 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="margin-top:16px"></iframe>
       <div class="addr-box">
         <div class="addr-name">더아너스 (C동 지하 1층)</div>
         <div class="addr-text">서울특별시 중랑구 망우로 353<br>상봉 프레미어스 엠코(이노시티) C동 B1</div>
@@ -1259,9 +1972,10 @@ footer .seal { position: static; transform: rotate(-3deg); }
           <button class="btn primary" type="button" id="copyAddrBtn">주소 복사</button>
           <a class="btn" href="tel:02-439-1300">전화 02-439-1300</a>
         </div>
-        <div class="btn-row three">
+        <div class="btn-row two">
           <a class="btn naver" href="https://map.naver.com/p/search/%EB%8D%94%EC%95%84%EB%84%88%EC%8A%A4%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EB%9E%91%EA%B5%AC%20%EB%A7%9D%EC%9A%B0%EB%A1%9C%20353" target="_blank" rel="noopener">네이버지도</a>
           <a class="btn kakao" href="https://map.kakao.com/link/to/%EB%8D%94%EC%95%84%EB%84%88%EC%8A%A4,37.5981008,127.0905139" target="_blank" rel="noopener">카카오맵</a>
+          <a class="btn tmap" href="https://apis.openapi.sk.com/tmap/app/routes?goalname=%EB%8D%94%EC%95%84%EB%84%88%EC%8A%A4&amp;goalx=127.0905139&amp;goaly=37.5981008" target="_blank" rel="noopener">티맵 길찾기</a>
           <a class="btn google" href="https://maps.google.com/?cid=17236153313515093379" target="_blank" rel="noopener">구글지도</a>
         </div>
       </div>
@@ -1286,12 +2000,14 @@ footer .seal { position: static; transform: rotate(-3deg); }
     </div>
   </section>
 
-  <section class="reveal">
+  <!-- ══════════ 제5장 · 마음·축하 방명록 ══════════ -->
+  <section class="reveal" id="guestbook">
     <div class="card ochre">
       <div class="tape ochre"></div>
       <span class="seal" aria-hidden="true">돌</span>
-      <h2 class="sec-title">마음 전하실 곳</h2>
-      <p class="sec-sub">축하의 마음을 전하실 분들을 위한 계좌예요</p>
+      <div class="chap-badge"><span class="chap-no">제5장</span></div>
+      <h2 class="sec-title long">마음·축하 방명록</h2>
+      <p class="sec-sub">축하의 마음을 전하실 분들을 위한 계좌와 방명록이에요</p>
       <div class="acc open" id="accDad">
         <button class="acc-head" type="button" data-acc="accDad" aria-expanded="true">
           <span class="acc-who">아빠 · 김호경 <span class="acc-bank toss">토스뱅크</span></span>
@@ -1318,13 +2034,11 @@ footer .seal { position: static; transform: rotate(-3deg); }
       </div>
       <p class="acc-note">복사 버튼을 누르면 계좌번호 숫자만 복사돼요</p>
     </div>
-  </section>
 
-  <section class="reveal">
-    <div class="card green">
+    <div class="card green gb-card">
       <div class="tape green"></div>
       <span class="seal" aria-hidden="true">돌</span>
-      <h2 class="sec-title long">참석 여부 · 축하 한마디</h2>
+      <h3 class="sec-title long">참석 여부 · 축하 한마디</h3>
       <p class="sec-sub">지호에게 예쁜 덕담을 남겨 주세요</p>
       <form class="form-stack" id="gbForm">
         <input class="field" id="gbName" type="text" placeholder="성함 (예: 김지훈 삼촌)" maxlength="20" required>
@@ -1354,14 +2068,38 @@ footer .seal { position: static; transform: rotate(-3deg); }
 </main>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 확대 보기">
-  <img id="lbImg" src="" alt="지호 사진 확대">
-  <div class="lb-cap" id="lbCap"></div>
-  <div class="lb-controls">
-    <button class="lb-btn" type="button" id="lbPrev">이전</button>
-    <button class="lb-btn" type="button" id="lbClose">닫기</button>
-    <button class="lb-btn" type="button" id="lbNext">다음</button>
+  <div class="lb-top">
+    <span class="lb-counter" id="lbCounter">1 / 9</span>
+    <button class="lb-close" type="button" id="lbClose" aria-label="사진 닫기">✕</button>
   </div>
+  <button class="lb-arrow prev" type="button" id="lbPrev" aria-label="이전 사진">‹</button>
+  <img id="lbImg" src="" alt="지호 사진 확대">
+  <button class="lb-arrow next" type="button" id="lbNext" aria-label="다음 사진">›</button>
+  <div class="lb-cap" id="lbCap"></div>
 </div>
+
+<nav class="quickbar" id="quickbar" aria-label="빠른 메뉴">
+  <a href="#home" data-q="home" class="active" aria-label="첫화면으로">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 L12 4 L21 11.5"/><path d="M5.5 10.5 V20 H18.5 V10.5"/><path d="M10 20 V14.8 H14 V20"/></svg>
+    <span>첫화면</span>
+  </a>
+  <a href="#doljabi" data-q="doljabi" aria-label="돌잡이 내기로">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6.5" width="9" height="12" rx="1.6" transform="rotate(-6 8.5 12.5)"/><rect x="11" y="5.5" width="9" height="12" rx="1.6" transform="rotate(6 15.5 11.5)"/></svg>
+    <span>돌잡이</span>
+  </a>
+  <a href="#gallery" data-q="gallery" aria-label="사진첩으로">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17 L9.5 12.5 L13 15.5 L16 13 L20 17"/></svg>
+    <span>사진첩</span>
+  </a>
+  <a href="#venue" data-q="venue" aria-label="길안내로">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 C12 21 5 14.5 5 9.5 A7 7 0 0 1 19 9.5 C19 14.5 12 21 12 21 Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+    <span>길안내</span>
+  </a>
+  <a href="#guestbook" data-q="guestbook" aria-label="방명록으로">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 H19"/><path d="M14.5 5.5 L18.5 9.5 L9 19 H5 V15 Z"/></svg>
+    <span>방명록</span>
+  </a>
+</nav>
 
 <div class="toast" id="toast"></div>
 
@@ -1557,7 +2295,7 @@ footer .seal { position: static; transform: rotate(-3deg); }
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // Gallery
+  // Gallery + Lightbox (이전/다음 · 스와이프 · X 닫기 · n / total 카운터)
   const photos = [
     { src: "img/g1-crown-bunny.jpg", cap: "토끼 인형이랑 꼬마 왕자 지호" },
     { src: "img/g2-crown-bubble.jpg", cap: "비눗방울 잡는 진지한 손길" },
@@ -1573,12 +2311,28 @@ footer .seal { position: static; transform: rotate(-3deg); }
   const lightbox = document.getElementById("lightbox");
   const lbImg = document.getElementById("lbImg");
   const lbCap = document.getElementById("lbCap");
+  const lbCounter = document.getElementById("lbCounter");
   let lbIdx = 0;
+  function renderLb() {
+    const p = photos[lbIdx];
+    lbImg.src = p.src;
+    lbImg.alt = p.cap;
+    lbCap.textContent = p.cap;
+    if (lbCounter) lbCounter.textContent = (lbIdx + 1) + " / " + photos.length;
+  }
   function openLb(i) {
     lbIdx = (i + photos.length) % photos.length;
-    lbImg.src = photos[lbIdx].src;
-    lbCap.textContent = photos[lbIdx].cap;
+    renderLb();
     lightbox.classList.add("open");
+    document.body.classList.add("lb-open");
+  }
+  function closeLb() {
+    lightbox.classList.remove("open");
+    document.body.classList.remove("lb-open");
+  }
+  function stepLb(d) {
+    lbIdx = (lbIdx + d + photos.length) % photos.length;
+    renderLb();
   }
   photos.forEach((p, i) => {
     const btn = document.createElement("button");
@@ -1591,10 +2345,30 @@ footer .seal { position: static; transform: rotate(-3deg); }
     btn.addEventListener("click", () => openLb(i));
     galGrid.appendChild(btn);
   });
-  document.getElementById("lbClose").addEventListener("click", () => lightbox.classList.remove("open"));
-  document.getElementById("lbPrev").addEventListener("click", () => openLb(lbIdx - 1));
-  document.getElementById("lbNext").addEventListener("click", () => openLb(lbIdx + 1));
-  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+  document.getElementById("lbClose").addEventListener("click", closeLb);
+  document.getElementById("lbPrev").addEventListener("click", () => stepLb(-1));
+  document.getElementById("lbNext").addEventListener("click", () => stepLb(1));
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox || e.target.classList.contains("lightbox")) closeLb();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("open")) return;
+    if (e.key === "Escape") closeLb();
+    else if (e.key === "ArrowLeft") stepLb(-1);
+    else if (e.key === "ArrowRight") stepLb(1);
+  });
+  let lbTouchX = 0, lbTouchY = 0;
+  lightbox.addEventListener("touchstart", (e) => {
+    if (!e.touches || !e.touches.length) return;
+    lbTouchX = e.touches[0].clientX;
+    lbTouchY = e.touches[0].clientY;
+  }, { passive: true });
+  lightbox.addEventListener("touchend", (e) => {
+    if (!e.changedTouches || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - lbTouchX;
+    const dy = e.changedTouches[0].clientY - lbTouchY;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) stepLb(dx < 0 ? 1 : -1);
+  }, { passive: true });
 
   // Copy & accordion
   document.getElementById("copyAddrBtn").addEventListener("click", () => {
@@ -1731,6 +2505,7 @@ footer .seal { position: static; transform: rotate(-3deg); }
       if (!data || data.ok !== true) throw new Error((data && data.error) || "load_failed");
       gbItems = Array.isArray(data.items) ? data.items : [];
       gbLoadState = "ready";
+      if (typeof djAbsorbServerData === "function") djAbsorbServerData(data);
     } catch (err) {
       gbLoadState = "error";
       gbLoadError = gbErrText(err, "");
@@ -1961,6 +2736,396 @@ footer .seal { position: static; transform: rotate(-3deg); }
       if (gbSubmitBtn) { gbSubmitBtn.disabled = false; gbSubmitBtn.textContent = "메시지 남기기"; }
     }
   });
+
+  /* ============================================================
+     ✨ 전래동화 컨셉츄얼 업그레이드
+     반딧불이 · 두루마리 인트로 · 돌잡이 예측 카드(실시간 합산) ·
+     캘린더 저장(.ics) · 하단 퀵바 스크롤 스파이
+     ============================================================ */
+  const prefersReduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  // ---- 은은한 금빛 반딧불이 (소수 · GPU transform) ----
+  (function initFireflies() {
+    const layer = document.getElementById("fireflies");
+    if (!layer || prefersReduced) return;
+    for (let i = 0; i < 12; i++) {
+      const f = document.createElement("span");
+      f.className = "ff";
+      f.style.left = (4 + Math.random() * 92).toFixed(2) + "vw";
+      f.style.top = (6 + Math.random() * 86).toFixed(2) + "vh";
+      f.style.setProperty("--dx", (Math.random() * 90 - 45).toFixed(1) + "px");
+      f.style.setProperty("--dy", (Math.random() * 90 - 45).toFixed(1) + "px");
+      f.style.setProperty("--dur", (10 + Math.random() * 9).toFixed(1) + "s");
+      f.style.setProperty("--delay", (-Math.random() * 16).toFixed(1) + "s");
+      layer.appendChild(f);
+    }
+  })();
+
+  // ---- 📜 두루마리 오프닝 ----
+  (function initScrollIntro() {
+    const intro = document.getElementById("scrollIntro");
+    if (!intro) { document.body.classList.remove("intro-open"); return; }
+    let closed = false;
+    function finishIntro() { intro.classList.add("done"); }
+    function closeIntro(instant) {
+      if (closed) return;
+      closed = true;
+      document.body.classList.remove("intro-open");
+      // 두루마리를 여는 터치와 동시에 가야금 생일축하송 재생 시도 (실패해도 페이지는 정상)
+      try {
+        if (!userPaused && bgm.paused) startBgm().catch(function () {});
+      } catch (e) {}
+      if (instant || prefersReduced) {
+        intro.classList.add("opening");
+        finishIntro();
+        return;
+      }
+      intro.classList.add("opening");
+      setTimeout(finishIntro, 950);
+    }
+    intro.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest("#siSkip")) {
+        e.stopPropagation();
+        closeIntro(true);
+        return;
+      }
+      closeIntro(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (closed) return;
+      if (e.key === "Enter" || e.key === " " || e.key === "Escape") {
+        e.preventDefault();
+        closeIntro(false);
+      }
+    });
+  })();
+
+  // ---- 🎴 돌잡이 예측 카드 8종 + 실시간 합산 (Apps Script v2) ----
+  //  · id 규약: money, gavel, pencil, stethoscope, mic, thread, golf, mouse
+  //  · GET  {GB_API_URL}?type=votes            → { ok, votes:{...}, total }
+  //  · POST {GB_API_URL} {action:"vote", voterId, choice}
+  //                                          → { ok, alreadyVoted, choice, votes, total }
+  //  · 구버전 스크립트(votes 필드 없음)·오프라인이면 로컬 폴백(내가 고른 카드 1표, 나머지 0표)
+  const DJ_ITEMS = [
+    { id: "money",       name: "돈(엽전)", label: "엽전",   img: "img/doljabi/money.jpg" },
+    { id: "gavel",       name: "판사봉",   label: "판사봉", img: "img/doljabi/gavel.jpg" },
+    { id: "pencil",      name: "연필(붓)", label: "붓",     img: "img/doljabi/pencil.jpg" },
+    { id: "stethoscope", name: "청진기",   label: "청진기", img: "img/doljabi/stethoscope.jpg" },
+    { id: "mic",         name: "마이크",   label: "마이크", img: "img/doljabi/mic.jpg" },
+    { id: "thread",      name: "실타래",   label: "실타래", img: "img/doljabi/thread.jpg" },
+    { id: "golf",        name: "골프공",   label: "골프공", img: "img/doljabi/golf.jpg" },
+    { id: "mouse",       name: "마우스",   label: "마우스", img: "img/doljabi/mouse.jpg" },
+  ];
+  const DJ_VOTE_KEY = "jiho_doljabi_my_vote_v1";   // 이 브라우저의 선택 (1회 고정 · 수정 불가)
+  const DJ_VID_KEY  = "jiho_doljabi_voter_id_v1";  // 브라우저별 영구 voterId (v_ + 랜덤 20자)
+  let djMyVote = null;
+  let djServerVotes = null;   // 서버 합산 집계 (null이면 로컬 폴백)
+  let djServerTotal = 0;
+  let djVoteOnServer = false; // 내 표가 서버 집계에 반영됐다고 확인된 상태
+  let djBusy = false;
+  let djPollTimer = null;
+
+  function djRead(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function djWrite(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+  function djItemById(id) {
+    for (let i = 0; i < DJ_ITEMS.length; i++) if (DJ_ITEMS[i].id === id) return DJ_ITEMS[i];
+    return null;
+  }
+  function djGetVoterId() {
+    let vid = djRead(DJ_VID_KEY);
+    if (!vid || !/^[A-Za-z0-9_-]{8,80}$/.test(vid)) {
+      const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+      let rnd = "";
+      if (window.crypto && window.crypto.getRandomValues) {
+        const buf = new Uint8Array(20);
+        window.crypto.getRandomValues(buf);
+        for (let i = 0; i < 20; i++) rnd += chars[buf[i] % chars.length];
+      } else {
+        for (let i = 0; i < 20; i++) rnd += chars[Math.floor(Math.random() * chars.length)];
+      }
+      vid = "v_" + rnd;
+      djWrite(DJ_VID_KEY, vid);
+    }
+    return vid;
+  }
+  function djIsVoteList(obj) {
+    if (!obj || typeof obj !== "object") return false;
+    return DJ_ITEMS.some(function (it) { return Object.prototype.hasOwnProperty.call(obj, it.id); });
+  }
+  function djNormalizeVotes(obj) {
+    const out = {};
+    DJ_ITEMS.forEach(function (it) {
+      const n = obj ? Number(obj[it.id]) : 0;
+      out[it.id] = (isFinite(n) && n > 0) ? Math.floor(n) : 0;
+    });
+    return out;
+  }
+  function djSum(votes) {
+    let s = 0;
+    DJ_ITEMS.forEach(function (it) { s += (votes && votes[it.id]) || 0; });
+    return s;
+  }
+  function djDisplayCounts() {
+    const counts = {};
+    if (djServerVotes) {
+      DJ_ITEMS.forEach(function (it) { counts[it.id] = djServerVotes[it.id] || 0; });
+      if (djMyVote && !djVoteOnServer) counts[djMyVote] = (counts[djMyVote] || 0) + 1;
+    } else {
+      DJ_ITEMS.forEach(function (it) { counts[it.id] = (djMyVote && it.id === djMyVote) ? 1 : 0; });
+    }
+    return counts;
+  }
+  function djRenderCards() {
+    const grid = document.getElementById("djGrid");
+    if (!grid) return;
+    const counts = djDisplayCounts();
+    Array.prototype.forEach.call(grid.querySelectorAll(".dj-card"), function (card) {
+      const id = card.dataset.id;
+      card.classList.toggle("chosen", id === djMyVote);
+      const num = card.querySelector(".dj-num");
+      if (num) num.textContent = String(counts[id] || 0);
+      const it = djItemById(id);
+      card.setAttribute("aria-label", (it ? it.name : id) + " · " + (counts[id] || 0) + "표" + (id === djMyVote ? " · 내가 선택" : ""));
+    });
+  }
+  function djRenderStatus() {
+    const el = document.getElementById("djStatus");
+    if (!el) return;
+    if (!djMyVote) {
+      el.textContent = "한 번 고르면 바꿀 수 없어요 · 카드를 톡 누르면 8장이 모두 뒤집혀요";
+      return;
+    }
+    const it = djItemById(djMyVote);
+    let html = '<span class="dj-done">선택 완료 (수정 불가)</span> · 내가 고른 카드: <b>' + (it ? it.name : djMyVote) + "</b>";
+    if (djServerVotes) {
+      const total = (djServerTotal || djSum(djServerVotes)) + ((djMyVote && !djVoteOnServer) ? 1 : 0);
+      html += ' · 지금까지 모두 <b>' + total + "표</b>";
+    }
+    el.innerHTML = html;
+  }
+  function djFlip(animate) {
+    const grid = document.getElementById("djGrid");
+    if (!grid) return;
+    Array.prototype.forEach.call(grid.querySelectorAll(".dj-card"), function (c, i) {
+      c.style.setProperty("--dj-delay", (animate && !prefersReduced) ? (i * 55) + "ms" : "0ms");
+    });
+    grid.classList.add("flipped");
+  }
+  function djBuildCards() {
+    const grid = document.getElementById("djGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    DJ_ITEMS.forEach(function (it) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dj-card";
+      btn.dataset.id = it.id;
+      btn.setAttribute("aria-label", it.name + " 선택");
+      btn.innerHTML =
+        '<span class="dj-inner">' +
+          '<span class="dj-face dj-front">' +
+            '<img src="' + it.img + '" alt="' + it.name + ' 민화 그림" loading="lazy">' +
+            '<span class="dj-label">' + it.label + "</span>" +
+          "</span>" +
+          '<span class="dj-face dj-back">' +
+            '<span class="dj-back-name">' + it.label + "</span>" +
+            '<span class="dj-count"><b class="dj-num">0</b>표</span>' +
+            '<span class="dj-stamp" aria-hidden="true">선택</span>' +
+          "</span>" +
+        "</span>";
+      btn.addEventListener("click", function () { djOnPick(it.id); });
+      grid.appendChild(btn);
+    });
+  }
+  function djGetVotesFromServer() {
+    const sep = GB_API_URL.indexOf("?") >= 0 ? "&" : "?";
+    return gbFetchJson(GB_API_URL + sep + "type=votes&_=" + Date.now(), { method: "GET" }, 12000);
+  }
+  function djPostVote(choice) {
+    return gbFetchJson(GB_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "vote", voterId: djGetVoterId(), choice: choice })
+    }, 20000);
+  }
+  function djApplyServerVotes(votesObj, total) {
+    djServerVotes = djNormalizeVotes(votesObj);
+    const t = Number(total);
+    djServerTotal = (isFinite(t) && t >= 0) ? t : djSum(djServerVotes);
+    djRenderCards();
+    djRenderStatus();
+  }
+  // 실시간 방명록 GET 응답에 votes가 함께 오면(Apps Script v2) 바로 반영
+  function djAbsorbServerData(data) {
+    if (!data || data.ok !== true) return;
+    if (djIsVoteList(data.votes)) {
+      const total = (typeof data.totalVotes === "number") ? data.totalVotes : Number(data.total);
+      djApplyServerVotes(data.votes, total);
+    }
+  }
+  async function djSubmitVote(choice) {
+    if (djBusy) return;
+    djBusy = true;
+    try {
+      const res = await djPostVote(choice);
+      if (res && res.ok === true && djIsVoteList(res.votes)) {
+        // 같은 voterId로 서버에 이미 다른 선택이 기록돼 있으면 서버 기록을 따름 (수정 불가)
+        if (res.choice && djItemById(res.choice) && res.choice !== djMyVote) {
+          djMyVote = res.choice;
+          djWrite(DJ_VOTE_KEY, res.choice);
+        }
+        djVoteOnServer = true;
+        djApplyServerVotes(res.votes, res.total);
+      }
+    } catch (err) {
+      // 구버전 스크립트·오프라인: 로컬 폴백(내가 고른 카드 1표, 나머지 0표) 유지
+      djRenderCards();
+      djRenderStatus();
+    } finally {
+      djBusy = false;
+    }
+  }
+  async function djRefreshVotes() {
+    if (djBusy) return;
+    try {
+      const data = await djGetVotesFromServer();
+      if (data && data.ok === true && djIsVoteList(data.votes)) {
+        djApplyServerVotes(data.votes, data.total);
+        // 내 표가 아직 서버 집계에 없으면(첫 제출 실패 등) 다시 제출해 합산
+        if (djMyVote && !djVoteOnServer) djSubmitVote(djMyVote);
+      }
+    } catch (err) {}
+  }
+  function djStartPolling() {
+    if (djPollTimer) return;
+    djPollTimer = setInterval(function () {
+      if (document.hidden) return;
+      djRefreshVotes();
+    }, 15000);
+  }
+  function djOnPick(id) {
+    if (djMyVote) { showToast("이미 골랐어요 :)"); return; }
+    djMyVote = id;
+    djWrite(DJ_VOTE_KEY, id);
+    djRenderCards();
+    djRenderStatus();
+    djFlip(true);
+    showToast("선택 완료! 8장 카드를 모두 뒤집었어요");
+    djSubmitVote(id);
+    djStartPolling();
+  }
+  (function initDoljabi() {
+    const grid = document.getElementById("djGrid");
+    if (!grid) return;
+    djBuildCards();
+    djMyVote = djRead(DJ_VOTE_KEY);
+    if (djMyVote && !djItemById(djMyVote)) {
+      djMyVote = null;
+      try { localStorage.removeItem(DJ_VOTE_KEY); } catch (e) {}
+    }
+    djRenderCards();
+    djRenderStatus();
+    if (djMyVote) {
+      // 재방문: 이미 투표했으면 자동으로 뒤집힌 결과 화면 + 선택 완료(수정 불가) 안내
+      if (prefersReduced) grid.classList.add("flipped");
+      else setTimeout(function () { djFlip(true); }, 320);
+      djSubmitVote(djMyVote); // 서버 기록·집계 받아 즉시 갱신 (이미 투표했으면 alreadyVoted 응답)
+      djStartPolling();
+    } else {
+      // 아직 안 고른 하객: 서버 집계를 미리 받아 둠 (뒤집히는 순간 바로 반영)
+      djRefreshVotes();
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && djMyVote) djRefreshVotes();
+    });
+  })();
+
+  // ---- 🗓️ 달력에 저장 (.ics) ----
+  (function initIcs() {
+    const btn = document.getElementById("icsBtn");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//jiho-first-birthday//KO",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VTIMEZONE",
+        "TZID:Asia/Seoul",
+        "BEGIN:STANDARD",
+        "DTSTART:19700101T000000",
+        "TZOFFSETFROM:+0900",
+        "TZOFFSETTO:+0900",
+        "TZNAME:KST",
+        "END:STANDARD",
+        "END:VTIMEZONE",
+        "BEGIN:VEVENT",
+        "UID:jiho-first-birthday-20270123@neogulmen.github.io",
+        "DTSTAMP:20261231T000000Z",
+        "DTSTART;TZID=Asia/Seoul:20270123T180000",
+        "DTEND;TZID=Asia/Seoul:20270123T200000",
+        "SUMMARY:김지호 첫돌 잔치",
+        "LOCATION:서울시 중랑구 망우로 353 C동 지하1층 더아너스",
+        "DESCRIPTION:김지호 첫돌 잔치에 초대합니다.\\n2027년 1월 23일 (토) 저녁 6시\\n서울시 중랑구 망우로 353 C동 지하1층 더아너스",
+        "BEGIN:VALARM",
+        "TRIGGER:-P1D",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:김지호 첫돌 잔치가 내일이에요!",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ];
+      const ics = lines.join("\r\n") + "\r\n";
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "jiho-first-birthday.ics";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      showToast("달력에 저장할 파일(.ics)을 준비했어요!");
+    });
+  })();
+
+  // ---- 🧭 하단 퀵바 스크롤 스파이 ----
+  (function initQuickbar() {
+    const bar = document.getElementById("quickbar");
+    if (!bar) return;
+    const links = Array.prototype.slice.call(bar.querySelectorAll("a[data-q]"));
+    const secs = links.map(function (a) { return document.getElementById(a.dataset.q); });
+    function update() {
+      const probe = window.scrollY + window.innerHeight * 0.38;
+      let cur = 0;
+      secs.forEach(function (s, i) {
+        if (!s) return;
+        const top = s.getBoundingClientRect().top + window.scrollY;
+        if (top <= probe) cur = i;
+      });
+      const doc = document.documentElement;
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 6) cur = secs.length - 1;
+      links.forEach(function (a, i) { a.classList.toggle("active", i === cur); });
+    }
+    let ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; update(); });
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    links.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        const target = document.getElementById(a.dataset.q);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+        try { history.replaceState(null, "", location.pathname + location.search + "#" + a.dataset.q); } catch (err) {}
+      });
+    });
+    update();
+  })();
 
   // 첫 진입 시 실시간 방명록 불러오기
   loadGuestbook();
