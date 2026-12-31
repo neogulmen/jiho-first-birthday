@@ -1024,8 +1024,8 @@ section[id], header[id] { scroll-margin-top: 10px; }
 /* 좌우 리얼 원목 축 (나무 봉 + 위아래 마감 손잡이) */
 .si-roller {
   position: absolute;
-  top: -10px;
-  bottom: -10px;
+  top: 16px;
+  bottom: 16px;
   width: 46px;
   z-index: 3;
   border-radius: 23px;
@@ -1075,11 +1075,11 @@ section[id], header[id] { scroll-margin-top: 10px; }
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(92vw, 430px);
-  height: min(72vh, 580px);
+  width: min(95vw, 470px);
+  height: min(76vh, 620px);
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(250, 241, 220, 0.9) 0%, rgba(250, 241, 220, 0.66) 50%, rgba(250, 241, 220, 0) 100%);
+  background: radial-gradient(closest-side, rgba(252, 245, 227, 0.95) 0%, rgba(252, 245, 227, 0.82) 46%, rgba(252, 245, 227, 0) 100%);
   pointer-events: none;
   z-index: 0;
 }
@@ -1130,6 +1130,7 @@ section[id], header[id] { scroll-margin-top: 10px; }
   font-weight: 700;
   letter-spacing: 0.14em;
   color: #2F5A4E;
+  text-shadow: 0 1px 2px rgba(255, 248, 235, 0.9);
 }
 .si-title {
   margin: 0 0 8px;
@@ -1146,6 +1147,7 @@ section[id], header[id] { scroll-margin-top: 10px; }
   font-size: 20px;
   font-weight: 700;
   color: #3A2A18;
+  text-shadow: 0 1px 2px rgba(255, 248, 235, 0.9);
 }
 .si-place {
   margin: 0 0 22px;
@@ -1153,6 +1155,7 @@ section[id], header[id] { scroll-margin-top: 10px; }
   font-size: 14px;
   font-weight: 700;
   color: #5B4732;
+  text-shadow: 0 1px 2px rgba(255, 248, 235, 0.9);
 }
 /* 어르신 배려: 큰 붉은 낙인 버튼 + 살짝 맥박(pulse) */
 .si-open {
@@ -1181,7 +1184,8 @@ section[id], header[id] { scroll-margin-top: 10px; }
   font-size: 12.5px;
   font-weight: 700;
   color: #4A3826;
-  opacity: 0.92;
+  opacity: 0.95;
+  text-shadow: 0 1px 2px rgba(255, 248, 235, 0.9);
 }
 @media (max-width: 360px) {
   .si-open { min-width: 224px; padding: 0 24px; font-size: 20px; }
