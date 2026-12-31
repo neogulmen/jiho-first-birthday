@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='%23B8472F'/%3E%3Crect x='9' y='9' width='46' height='46' rx='8' fill='none' stroke='%23FFF6E6' stroke-width='3' opacity='0.7'/%3E%3Ctext x='32' y='44' font-size='34' font-family='serif' font-weight='700' text-anchor='middle' fill='%23FFF6E6'%3E%EB%8F%8C%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Jua&family=Gaegu:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Jua&family=Gaegu:wght@400;700&family=Nanum+Brush+Script&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -1124,43 +1124,45 @@ section[id], header[id] { scroll-margin-top: 10px; }
   margin-bottom: 16px;
 }
 .si-kicker {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-family: var(--serif);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #2F5A4E;
+  letter-spacing: 0.1em;
+  color: #24524E;
   text-shadow: 0 1px 2px rgba(255, 248, 235, 0.9);
 }
 .si-title {
-  margin: 0 0 8px;
-  font-family: var(--serif);
+  margin: 0 0 6px;
+  font-family: "Nanum Brush Script", "Gowun Batang", "Hahmlet", serif;
   font-weight: 700;
-  font-size: clamp(25px, 7.6vw, 32px);
-  letter-spacing: 0.06em;
-  color: var(--navy);
-  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.7);
+  font-size: clamp(40px, 11.5vw, 54px);
+  line-height: 1.16;
+  letter-spacing: 0.01em;
+  color: #1E3556;
+  padding: 2px 6px 6px;
+  text-shadow: 0 2px 0 rgba(255, 250, 240, 0.9), 0 4px 14px rgba(255, 248, 235, 0.7);
 }
 .si-date {
   margin: 0 0 3px;
   font-family: var(--round);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
-  color: #3A2A18;
+  color: #33230F;
   text-shadow: 0 1px 2px rgba(255, 248, 235, 0.9);
 }
 .si-place {
   margin: 0 0 22px;
   font-family: var(--serif);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
-  color: #5B4732;
+  color: #4A3826;
   text-shadow: 0 1px 2px rgba(255, 248, 235, 0.9);
 }
 /* 어르신 배려: 큰 붉은 낙인 버튼 + 살짝 맥박(pulse) */
 .si-open {
-  min-width: 252px;
-  height: 62px;
+  min-width: 266px;
+  height: 66px;
   padding: 0 34px;
   border-radius: 999px;
   border: 2.5px solid #FFF1D8;
@@ -1168,7 +1170,7 @@ section[id], header[id] { scroll-margin-top: 10px; }
   color: #FFF8EC;
   font-family: var(--round);
   font-weight: 700;
-  font-size: 22px;
+  font-size: 24px;
   letter-spacing: 0.04em;
   cursor: pointer;
   box-shadow: 0 10px 24px rgba(110, 30, 18, 0.5), inset 0 2px 0 rgba(255, 240, 210, 0.35), 0 0 0 6px rgba(255, 241, 216, 0.4);
@@ -1181,15 +1183,14 @@ section[id], header[id] { scroll-margin-top: 10px; }
 .si-open:active { transform: scale(0.96); animation: none; }
 .si-hint {
   margin: 15px 0 0;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 700;
-  color: #4A3826;
-  opacity: 0.95;
+  color: #3E2E1C;
+  opacity: 0.97;
   text-shadow: 0 1px 2px rgba(255, 248, 235, 0.9);
 }
 @media (max-width: 360px) {
-  .si-open { min-width: 224px; padding: 0 24px; font-size: 20px; }
-  .si-title { font-size: 24px; }
+  .si-open { min-width: 236px; padding: 0 24px; font-size: 22px; }
 }
 
 /* ---------- 📖 챕터 배지 ---------- */
@@ -1657,6 +1658,81 @@ section[id], header[id] { scroll-margin-top: 10px; }
 /* 토스트는 퀵바 위로 */
 .toast { bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 260; }
 
+/* ---------- 🔎 전 페이지 줄바꿈(어절 유지) + 어르신 가독성 대폭 강화 ---------- */
+body, body * { word-break: keep-all; overflow-wrap: break-word; }
+:root { --muted: #5F5245; }
+body { line-height: 1.72; }
+
+.hero-badge { font-size: 17px; }
+.hero-caption { font-size: 15px; color: #5F5245; }
+.greeting-text { font-size: 17px; line-height: 1.95; color: #2B231D; }
+.parents-line { font-size: 16.5px; }
+.parents-line strong { font-size: 21px; }
+.sec-title { font-size: 26px; }
+.sec-title.long { font-size: 22.5px; }
+.sec-sub { font-size: 16.5px; color: #2E5E5A; }
+.chap-no { height: 29px; font-size: 13.5px; }
+
+.profile-name { font-size: 28px; }
+.profile-tagline { font-size: 20px; color: #2E5E5A; }
+.p-badge { height: 28px; font-size: 13px; padding: 0 11px; }
+.p-label { font-size: 13.5px; color: #6A5A48; }
+.p-val { font-size: 19px; }
+.p-item.c3 .p-val { font-size: 17px; }
+.p-desc { font-size: 16px; line-height: 1.72; color: #2B231D; }
+.snake-label { font-size: 16px; }
+.snake-desc { font-size: 15px; line-height: 1.7; color: #2F4356; }
+
+.dj-title { font-size: 23px; }
+.dj-sub { font-size: 15px; color: #2E5E5A; }
+.dj-label { font-size: 11px; }
+.dj-back-name { font-size: 10.5px; color: #5F5245; }
+.dj-count { font-size: 13px; }
+.dj-count b { font-size: 20px; }
+.dj-stamp { font-size: 9px; }
+.dj-status { font-size: 14px; color: #4F4237; }
+.dj-status b { font-size: 15.5px; }
+
+.dday-num { font-size: 30px; }
+.dday-unit { font-size: 13px; color: #5F5245; }
+.cal-head { font-size: 21px; }
+.cal-grid { font-size: 15px; }
+.cal-dow { font-size: 13.5px; color: #5F5245; }
+.cal-note { font-size: 21px; }
+.ics-btn { height: 50px; font-size: 16.5px; }
+
+.addr-name { font-size: 22px; }
+.addr-text { font-size: 15.5px; color: #3E342A; }
+.btn { font-size: 15px; }
+.guide-item { font-size: 16px; line-height: 1.72; color: #2B231D; }
+.guide-item strong { font-size: 17px; }
+
+.acc-head { font-size: 17px; height: 56px; }
+.acc-bank { font-size: 12.5px; }
+.acc-toggle { font-size: 13.5px; color: #5F5245; }
+.acc-num { font-size: 19px; }
+.acc-copy { font-size: 15px; height: 44px; }
+.acc-note { font-size: 13.5px; color: #5F5245; }
+
+.field, .textarea, .select { font-size: 16px; }
+.rsvp-opt { font-size: 16px; }
+.gb-note { font-size: 13.5px; color: #5F5245; }
+.gb-name { font-size: 17px; }
+.gb-badge { font-size: 12.5px; }
+.gb-msg { font-size: 15.5px; }
+.gb-act-btn { font-size: 13px; padding: 5px 12px; }
+.gb-state { font-size: 15.5px; }
+.gb-state strong { font-size: 17px; }
+.gb-topbar { font-size: 13.5px; }
+.gb-pw-msg { font-size: 13.5px; }
+
+.lb-counter { font-size: 15px; }
+.lb-cap, .lightbox .lb-cap { font-size: 22px; }
+.toast { font-size: 15.5px; }
+.si-skip { font-size: 14.5px; height: 42px; }
+.quickbar a { font-size: 12px; }
+footer { font-size: 18px; }
+
 /* ---------- 모션 최소화 존중 ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1684,8 +1760,8 @@ section[id], header[id] { scroll-margin-top: 10px; }
   <button class="si-skip" id="siSkip" type="button">건너뛰기</button>
   <div class="si-center" id="siCenter">
     <div class="si-seal" aria-hidden="true">돌</div>
-    <p class="si-kicker">한지 두루마리를 펼쳐 주세요</p>
-    <h1 class="si-title">제1권 · 김지호 첫돌전</h1>
+    <p class="si-kicker">제1권 · 한지 두루마리를 펼쳐 주세요</p>
+    <h1 class="si-title">김지호 첫돌전</h1>
     <p class="si-date">2027.01.23 (토) 저녁 6시</p>
     <p class="si-place">서울 중랑구 망우로 353 C동 지하1층 더아너스</p>
     <button class="si-open" id="siOpen" type="button">여기를 눌러주시오</button>
