@@ -1126,7 +1126,7 @@ footer .seal { position: static; transform: rotate(-3deg); }
         <div class="slide"><img src="img/hero-1.jpg?v=folktale4" alt="지호 첫돌 메인 포스터 1 - 경사 났네, 경사 났어! 지호 첫돌전"></div>
         <div class="slide"><img src="img/hero-2.jpg?v=collage2" alt="지호 첫돌 메인 포스터 2 - 노란 두건 큐빅 선글라스"></div>
         <div class="slide"><img src="img/hero-3.jpg?v=collage2" alt="지호 첫돌 메인 포스터 3 - 지호마트 대파 카트"></div>
-        <div class="slide"><img src="img/hero-4.jpg?v=folktale4" alt="지호 첫돌 메인 포스터 4 - 졸라맨 케이크"></div>
+        <div class="slide"><img src="img/hero-4.jpg?v=final4" alt="지호 첫돌 메인 포스터 4 - 졸라맨 케이크"></div>
       </div>
       <button class="hero-nav prev" type="button" id="heroPrev" aria-label="이전 포스터">‹</button>
       <button class="hero-nav next" type="button" id="heroNext" aria-label="다음 포스터">›</button>
@@ -1474,8 +1474,8 @@ footer .seal { position: static; transform: rotate(-3deg); }
     curSlide = (idx + totalSlides) % totalSlides;
     slidesEl.style.transform = `translateX(-${curSlide * 100}%)`;
     dots.forEach((d, i) => d.classList.toggle("active", i === curSlide));
-    // 첫 번째 포스터는 3:4(족자), 나머지 세 장은 9:16 → 프레임 비율을 포스터에 맞춰 잘림 없이 보여 줌
-    heroFrame.classList.toggle("r916", curSlide !== 0);
+    // 1번·4번 포스터는 3:4(족자), 2번·3번 포스터는 9:16 → 프레임 비율을 포스터에 맞춰 잘림 없이 보여 줌
+    heroFrame.classList.toggle("r916", curSlide === 1 || curSlide === 2);
   }
   document.getElementById("heroPrev").addEventListener("click", () => goSlide(curSlide - 1));
   document.getElementById("heroNext").addEventListener("click", () => goSlide(curSlide + 1));
