@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='%23B8472F'/%3E%3Crect x='9' y='9' width='46' height='46' rx='8' fill='none' stroke='%23FFF6E6' stroke-width='3' opacity='0.7'/%3E%3Ctext x='32' y='44' font-size='34' font-family='serif' font-weight='700' text-anchor='middle' fill='%23FFF6E6'%3E%EB%8F%8C%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Jua&family=Gaegu:wght@400;700&family=Nanum+Brush+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -46,10 +46,16 @@
   --apricot: #DB8355;
   --line: #D9C7A3;
   --shadow: 0 12px 26px rgba(96, 72, 40, 0.14);
-  --serif: "Gowun Batang", "Hahmlet", "Song Myung", "Nanum Myeongjo", serif;
-  --round: "Jua", "Pretendard", sans-serif;
-  --hand: "Gaegu", "Pretendard", cursive;
-  --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  /* 폰트 3톤 (concept4)
+     ① 읽는 글씨: Noto Sans KR 500~700 (굵고 또렷한 고딕)
+     ② 귀여운 제목·포인트: Jua (동글동글 두툼)
+     ③ 감성 손글씨: Gaegu 700
+     ④ 숫자: Noto Sans KR 700 + tabular-nums */
+  --body: "Noto Sans KR", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --round: "Jua", "Gaegu", "Noto Sans KR", "Pretendard", sans-serif;
+  --hand: "Gaegu", "Jua", "Noto Sans KR", sans-serif;
+  --num: "Noto Sans KR", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --sans: "Noto Sans KR", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -75,7 +81,8 @@ body {
     repeating-linear-gradient(90deg, rgba(160, 130, 80, 0.035) 0 1px, transparent 1px 11px),
     radial-gradient(120% 55% at 50% 0%, rgba(255, 252, 240, 0.9), rgba(255, 252, 240, 0) 62%),
     linear-gradient(180deg, var(--bg-1) 0%, #F7EED9 38%, var(--bg-2) 100%);
-  font-family: var(--sans);
+  font-family: var(--body);
+  font-weight: 500;
   line-height: 1.68;
   padding-bottom: calc(56px + env(safe-area-inset-bottom));
   overflow-x: hidden;
@@ -266,8 +273,8 @@ body {
   justify-content: center;
   gap: 8px;
   margin: 12px 0 10px;
-  font-family: var(--serif);
-  font-weight: 700;
+  font-family: var(--round);
+  font-weight: 400;
   font-size: 16px;
   letter-spacing: 0.03em;
   color: var(--navy);
@@ -333,10 +340,10 @@ body {
 .hero-caption {
   text-align: center;
   margin-top: 8px;
-  font-family: var(--serif);
+  font-family: var(--body);
   font-size: 14px;
   color: var(--muted);
-  font-weight: 400;
+  font-weight: 500;
 }
 
 /* 히어로 포스터 위를 나는 까치·두루미·나비 (장식) */
@@ -421,8 +428,8 @@ section { margin-top: 26px; }
   border-radius: 6px;
   background: #D07A52;
   color: #FFF6E6;
-  font-family: var(--serif);
-  font-weight: 700;
+  font-family: var(--round);
+  font-weight: 400;
   font-size: 15px;
   line-height: 1;
   display: flex;
@@ -445,10 +452,10 @@ section { margin-top: 26px; }
 
 .sec-title {
   margin: 2px 0 14px;
-  font-family: var(--serif);
-  font-weight: 700;
+  font-family: var(--round);
+  font-weight: 400;
   font-size: 25px;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-align: center;
   color: var(--navy);
 }
@@ -467,7 +474,8 @@ section { margin-top: 26px; }
 .sec-sub {
   margin: -8px 0 18px;
   text-align: center;
-  font-family: var(--serif);
+  font-family: var(--body);
+  font-weight: 500;
   font-size: 15.5px;
   color: var(--green);
   letter-spacing: 0.01em;
@@ -476,7 +484,8 @@ section { margin-top: 26px; }
 /* ============ 인사말 ============ */
 .greeting-text {
   text-align: center;
-  font-family: var(--serif);
+  font-family: var(--body);
+  font-weight: 500;
   font-size: 15.5px;
   line-height: 2.0;
   white-space: pre-line;
@@ -490,15 +499,16 @@ section { margin-top: 26px; }
   background: #FBF3DD;
   border: 1px dashed #D9C7A3;
   text-align: center;
-  font-family: var(--serif);
+  font-family: var(--body);
+  font-weight: 500;
   font-size: 15.5px;
   color: var(--ink);
 }
 .parents-line strong {
-  font-family: var(--round);
+  font-family: var(--body);
   font-size: 19px;
   color: var(--ink);
-  font-weight: 400;
+  font-weight: 700;
 }
 
 /* ============ 지호 프로필 ============ */
@@ -539,7 +549,7 @@ section { margin-top: 26px; }
 }
 .p-label {
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   color: #8A7A66;
   margin-bottom: 4px;
   letter-spacing: 0.02em;
@@ -575,16 +585,18 @@ section { margin-top: 26px; }
 .dday-box:nth-child(3) { background: #E9F0EE; }
 .dday-box:nth-child(4) { background: #EDF1F5; }
 .dday-num {
-  font-family: var(--round);
+  font-family: var(--num);
+  font-weight: 700;
   font-size: 27px;
   line-height: 1.1;
   color: var(--navy);
+  font-variant-numeric: tabular-nums;
 }
 .dday-unit { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 2px; }
 .cal-head {
   text-align: center;
-  font-family: var(--serif);
-  font-weight: 700;
+  font-family: var(--round);
+  font-weight: 400;
   font-size: 20px;
   letter-spacing: 0.04em;
   color: var(--navy);
@@ -597,7 +609,7 @@ section { margin-top: 26px; }
   text-align: center;
   font-size: 14px;
 }
-.cal-dow { font-size: 12.5px; font-weight: 800; color: var(--muted); padding-bottom: 6px; }
+.cal-dow { font-family: var(--num); font-size: 12.5px; font-weight: 700; color: var(--muted); padding-bottom: 6px; }
 .cal-dow.sun, .cal-cell.sun { color: #B5533C; }
 .cal-dow.sat, .cal-cell.sat { color: var(--navy-2); }
 .cal-cell {
@@ -606,14 +618,16 @@ section { margin-top: 26px; }
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  font-weight: 600;
+  font-family: var(--num);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   position: relative;
   color: var(--ink);
 }
 .cal-cell.party {
   background: var(--navy);
   color: #FFF9EA !important;
-  font-weight: 800;
+  font-weight: 700;
   box-shadow: 0 5px 14px rgba(30, 53, 86, 0.32);
 }
 .cal-cell.bday {
@@ -625,7 +639,7 @@ section { margin-top: 26px; }
   bottom: -4px;
   font-size: 9px;
   color: #E8590C;
-  font-weight: 800;
+  font-weight: 700;
 }
 .cal-note {
   margin: 16px 0 0;
@@ -695,7 +709,7 @@ section { margin-top: 26px; }
   box-shadow: 0 4px 10px rgba(60, 40, 10, 0.08);
 }
 .addr-box { margin-top: 14px; text-align: center; }
-.addr-name { font-family: var(--serif); font-weight: 700; font-size: 21px; color: var(--ink); letter-spacing: 0.02em; }
+.addr-name { font-family: var(--body); font-weight: 700; font-size: 21px; color: var(--ink); letter-spacing: 0.02em; }
 .addr-text { font-size: 14.5px; color: #5F554B; margin: 4px 0 12px; user-select: text; }
 .btn-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .btn-row.three { grid-template-columns: repeat(3, 1fr); margin-top: 8px; }
@@ -728,7 +742,7 @@ section { margin-top: 26px; }
   flex-direction: column;
   gap: 12px;
 }
-.guide-item { font-size: 14px; line-height: 1.58; padding-bottom: 10px; border-bottom: 1px dashed rgba(120, 95, 55, 0.2); color: #463E36; }
+.guide-item { font-family: var(--body); font-weight: 500; font-size: 14px; line-height: 1.58; padding-bottom: 10px; border-bottom: 1px dashed rgba(120, 95, 55, 0.2); color: #463E36; }
 .guide-item:last-child { border-bottom: none; }
 .guide-item strong { display: block; font-family: var(--round); font-size: 15.5px; color: var(--green); margin-bottom: 2px; font-weight: 400; }
 .guide-item span { color: #4E433D; }
@@ -738,12 +752,12 @@ section { margin-top: 26px; }
 .acc-head {
   width: 100%; height: 52px; padding: 0 16px;
   background: #F7EFD9; border: none; color: var(--navy);
-  font-family: var(--round); font-size: 16px;
+  font-family: var(--body); font-weight: 700; font-size: 16px;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   cursor: pointer;
 }
 .acc-who { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.acc-toggle { font-size: 12.5px; color: var(--muted); font-family: var(--sans); flex: none; }
+.acc-toggle { font-size: 12.5px; color: var(--muted); font-family: var(--body); font-weight: 600; flex: none; }
 .acc-bank {
   display: inline-flex; align-items: center; height: 21px; padding: 0 8px;
   border-radius: 99px; font-family: var(--sans); font-size: 11.5px; font-weight: 700;
@@ -755,7 +769,7 @@ section { margin-top: 26px; }
 .acc.open .acc-body { display: block; }
 .acc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; user-select: text; }
 .acc-num {
-  font-family: "Noto Sans KR", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.02em;
+  font-family: var(--num); font-weight: 700; font-size: 18px; letter-spacing: 0.02em;
   color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap;
   -webkit-user-select: all; user-select: all;
 }
@@ -768,7 +782,7 @@ section { margin-top: 26px; }
 }
 .acc-copy:active { transform: scale(0.95); }
 .acc-copy.copied { background: var(--green); border-color: var(--green); color: #FFFBF0; }
-.acc-note { margin: 4px 2px 0; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.acc-note { margin: 4px 2px 0; text-align: center; font-family: var(--body); font-weight: 500; font-size: 12px; color: var(--muted); line-height: 1.5; }
 
 /* ============ 참석 여부 · 방명록 ============ */
 .form-stack { display: flex; flex-direction: column; gap: 10px; }
@@ -777,7 +791,7 @@ section { margin-top: 26px; }
   border-radius: 12px; border: 1.5px solid var(--line);
   background: #FFFDF6; color: var(--ink);
   padding: 10px 14px;
-  font-family: var(--sans); font-size: 14.5px;
+  font-family: var(--body); font-weight: 500; font-size: 14.5px;
 }
 .field:focus, .textarea:focus, .select:focus {
   outline: 2px solid rgba(200, 155, 75, 0.55);
@@ -800,7 +814,7 @@ section { margin-top: 26px; }
   background: #FAEFD3; color: #6E5426; font-weight: 700;
   white-space: nowrap;
 }
-.gb-msg { margin: 0; color: #4E433D; white-space: pre-wrap; }
+.gb-msg { margin: 0; font-family: var(--body); font-weight: 500; color: #3A322B; white-space: pre-wrap; }
 .gb-actions {
   display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px;
 }
@@ -829,6 +843,8 @@ section { margin-top: 26px; }
   padding: 18px 14px;
   border: 1.5px dashed #D9C7A3;
   border-radius: 14px;
+  font-family: var(--body);
+  font-weight: 500;
   font-size: 14px;
   line-height: 1.7;
   background: #FFFDF6;
@@ -866,8 +882,8 @@ section { margin-top: 26px; }
 footer {
   margin-top: 34px;
   text-align: center;
-  font-family: var(--serif);
-  font-weight: 700;
+  font-family: var(--round);
+  font-weight: 400;
   font-size: 17px;
   letter-spacing: 0.03em;
   color: var(--navy);
@@ -1020,7 +1036,7 @@ section[id], header[id] { scroll-margin-top: 10px; }
 .scroll-intro.opening .si-info { opacity: 0; }
 .si-date {
   margin: 0 0 4px;
-  font-family: "Gaegu", "Gowun Dodum", "Noto Sans KR", sans-serif;
+  font-family: var(--hand);
   font-weight: 700;
   font-size: clamp(18.5px, 5.4vw, 26px);
   line-height: 1.15;
@@ -1030,7 +1046,7 @@ section[id], header[id] { scroll-margin-top: 10px; }
 }
 .si-place {
   margin: 0 0 12px;
-  font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-family: var(--body);
   font-weight: 700;
   font-size: clamp(14px, 4.2vw, 17px);
   line-height: 1.35;
@@ -1062,7 +1078,7 @@ section[id], header[id] { scroll-margin-top: 10px; }
 .si-hint {
   margin: 9px 0 0;
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
   color: #4A5F72;
 }
@@ -1115,10 +1131,10 @@ section[id], header[id] { scroll-margin-top: 10px; }
   border-radius: 999px;
   background: var(--navy);
   color: #FFF9EA;
-  font-family: var(--serif);
-  font-weight: 700;
+  font-family: var(--round);
+  font-weight: 400;
   font-size: 12.5px;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
   box-shadow: 0 3px 8px rgba(30, 53, 86, 0.18);
 }
 
@@ -1133,8 +1149,8 @@ section[id], header[id] { scroll-margin-top: 10px; }
   border-radius: 50%;
   background: #D07A52;
   color: #FFF6E6;
-  font-family: var(--serif);
-  font-weight: 700;
+  font-family: var(--round);
+  font-weight: 400;
   font-size: 13px;
   display: flex;
   align-items: center;
@@ -1145,10 +1161,10 @@ section[id], header[id] { scroll-margin-top: 10px; }
 }
 .profile-name {
   margin: 14px 0 2px;
-  font-family: var(--serif);
-  font-weight: 700;
+  font-family: var(--round);
+  font-weight: 400;
   font-size: 26px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   color: var(--navy);
 }
 .profile-tagline {
@@ -1234,15 +1250,16 @@ section[id], header[id] { scroll-margin-top: 10px; }
   align-items: center;
   gap: 7px;
   margin: 0;
-  font-family: var(--serif);
-  font-weight: 700;
+  font-family: var(--round);
+  font-weight: 400;
   font-size: 21.5px;
   letter-spacing: 0.06em;
   color: var(--navy);
 }
 .dj-sub {
   margin: 4px 0 0;
-  font-family: var(--serif);
+  font-family: var(--body);
+  font-weight: 500;
   font-size: 13.5px;
   color: var(--green);
 }
@@ -1306,8 +1323,8 @@ section[id], header[id] { scroll-margin-top: 10px; }
   border-radius: 99px;
   background: rgba(255, 251, 240, 0.9);
   border: 1px solid rgba(200, 155, 75, 0.4);
-  font-family: var(--serif);
-  font-weight: 700;
+  font-family: var(--round);
+  font-weight: 400;
   font-size: 10.5px;
   line-height: 1.45;
   color: var(--navy);
@@ -1322,21 +1339,23 @@ section[id], header[id] { scroll-margin-top: 10px; }
   padding: 3px 2px;
 }
 .dj-back-name {
-  font-family: var(--serif);
-  font-weight: 700;
+  font-family: var(--round);
+  font-weight: 400;
   font-size: 10px;
   line-height: 1.2;
   color: var(--muted);
   text-align: center;
 }
 .dj-count {
-  font-family: var(--round);
+  font-family: var(--num);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   line-height: 1.1;
   color: var(--navy);
   white-space: nowrap;
 }
-.dj-count b { font-size: 19px; font-weight: 400; }
+.dj-count b { font-size: 19px; font-weight: 700; }
 .dj-stamp {
   display: none;
   position: absolute;
@@ -1346,8 +1365,8 @@ section[id], header[id] { scroll-margin-top: 10px; }
   border-radius: 5px;
   background: #C14B36;
   color: #FFF6E6;
-  font-family: var(--serif);
-  font-weight: 700;
+  font-family: var(--round);
+  font-weight: 400;
   font-size: 8.5px;
   line-height: 1.2;
   letter-spacing: 0;
@@ -1363,17 +1382,19 @@ section[id], header[id] { scroll-margin-top: 10px; }
 .dj-status {
   margin: 11px 4px 0;
   text-align: center;
+  font-family: var(--body);
+  font-weight: 500;
   font-size: 12.5px;
   line-height: 1.55;
   color: var(--muted);
 }
 .dj-status b {
   color: var(--navy);
-  font-family: var(--round);
-  font-weight: 400;
+  font-family: var(--body);
+  font-weight: 700;
   font-size: 14px;
 }
-.dj-status .dj-done { color: #B5533C; font-weight: 800; }
+.dj-status .dj-done { color: #B5533C; font-weight: 700; }
 @media (max-width: 390px) {
   .dj-grid { gap: 5px; }
   .dj-head { margin-bottom: 10px; }
@@ -1412,8 +1433,9 @@ section[id], header[id] { scroll-margin-top: 10px; }
   border: 1px solid rgba(200, 155, 75, 0.55);
   background: rgba(255, 251, 240, 0.12);
   color: #F7EFDC;
-  font-family: var(--serif);
+  font-family: var(--num);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   font-size: 13.5px;
   letter-spacing: 0.08em;
 }
@@ -1618,7 +1640,7 @@ body { line-height: 1.72; }
 .dj-status b { font-size: 15.5px; }
 
 .dday-label { margin: -2px 0 8px; text-align: center; font-family: var(--sans); font-size: 14px; font-weight: 600; color: #3F5568; letter-spacing: 0.01em; }
-.dday-left { margin: 8px 0 18px; text-align: center; font-family: var(--round); font-weight: 400; font-size: 16.5px; line-height: 1.5; color: var(--navy); }
+.dday-left { margin: 8px 0 18px; text-align: center; font-family: var(--num); font-weight: 600; font-variant-numeric: tabular-nums; font-size: 17px; line-height: 1.5; color: var(--navy); }
 .dday-num { font-size: 30px; }
 .dday-unit { font-size: 13px; color: #5F5245; }
 .cal-head { font-size: 21px; }
