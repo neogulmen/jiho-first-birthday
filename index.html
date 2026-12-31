@@ -1489,11 +1489,35 @@ section[id], header[id] { scroll-margin-top: 10px; }
   justify-content: center;
   gap: 7px;
   cursor: pointer;
+  text-decoration: none;
   box-shadow: 0 3px 0 rgba(200, 155, 75, 0.22);
   transition: transform 0.12s ease;
 }
 .ics-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .ics-btn:active { transform: scale(0.97); }
+/* 기본 큰 버튼: 구글 캘린더에 저장 (카톡 인앱에서도 열리는 웹 링크) */
+.gcal-btn {
+  background: var(--navy);
+  color: #FFF9EA;
+  border-color: var(--navy);
+  box-shadow: 0 4px 12px rgba(30, 53, 86, 0.24);
+}
+/* 보조 작은 링크: 정적 .ics 파일 (blob 다운로드 오류 없음) */
+.ics-sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 4px;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #2F475E;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  -webkit-tap-highlight-color: transparent;
+}
+.ics-sub:active { opacity: 0.7; }
 .btn-row.two { grid-template-columns: repeat(2, 1fr); margin-top: 8px; }
 .btn.tmap { background: #E9EEF8; color: #123A8C; border-color: #B9C8E4; }
 
@@ -1592,6 +1616,8 @@ body { line-height: 1.72; }
 .dj-status { font-size: 14px; color: #4F4237; }
 .dj-status b { font-size: 15.5px; }
 
+.dday-label { margin: -2px 0 8px; text-align: center; font-family: var(--sans); font-size: 14px; font-weight: 600; color: #3F5568; letter-spacing: 0.01em; }
+.dday-left { margin: 8px 0 18px; text-align: center; font-family: var(--round); font-weight: 400; font-size: 16.5px; line-height: 1.5; color: var(--navy); }
 .dday-num { font-size: 30px; }
 .dday-unit { font-size: 13px; color: #5F5245; }
 .cal-head { font-size: 21px; }
@@ -2042,19 +2068,22 @@ footer { font-size: 18px; }
       <div class="chap-badge"><span class="chap-no">제4장</span></div>
       <h2 class="sec-title">잔칫날 길안내</h2>
       <p class="sec-sub">2027년 1월 23일 (토) 저녁 6시</p>
+      <p class="dday-label">잔치까지 남은 시간</p>
       <div class="dday-bar">
         <div class="dday-box"><div class="dday-num" id="dDays">--</div><div class="dday-unit">일</div></div>
         <div class="dday-box"><div class="dday-num" id="dHours">--</div><div class="dday-unit">시</div></div>
         <div class="dday-box"><div class="dday-num" id="dMins">--</div><div class="dday-unit">분</div></div>
         <div class="dday-box"><div class="dday-num" id="dSecs">--</div><div class="dday-unit">초</div></div>
       </div>
+      <p class="dday-left" id="ddayLeft" aria-live="polite">지호의 첫돌이 23일 남았어요!</p>
       <div class="cal-head">2027년 1월</div>
       <div class="cal-grid" id="calGrid"></div>
       <p class="cal-note">2027년 1월 23일 (토)<br>저녁 6시에 만나요!</p>
-      <button class="ics-btn" id="icsBtn" type="button">
+      <a class="ics-btn gcal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%EA%B9%80%EC%A7%80%ED%98%B8+%EC%B2%AB%EB%8F%8C+%EC%9E%94%EC%B9%98&amp;dates=20270123T090000Z/20270123T110000Z&amp;location=%EC%84%9C%EC%9A%B8%EC%8B%9C+%EC%A4%91%EB%9E%91%EA%B5%AC+%EB%A7%9D%EC%9A%B0%EB%A1%9C+353+C%EB%8F%99+%EC%A7%80%ED%95%981%EC%B8%B5+%EB%8D%94%EC%95%84%EB%84%88%EC%8A%A4&amp;details=%EC%95%84%EB%B9%A0+%EA%B9%80%ED%98%B8%EA%B2%BD+%C2%B7+%EC%97%84%EB%A7%88+%EC%9D%B4%EC%A7%80%EC%84%B1+%7C+%EA%B9%80%EC%A7%80%ED%98%B8+%EC%B2%AB%EB%8F%8C+%EC%9E%94%EC%B9%98" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5 H20.5"/><path d="M8 3.5 V6.5 M16 3.5 V6.5"/><path d="M12 12 V17 M9.5 14.5 H14.5"/></svg>
-        달력에 저장 (.ics)
-      </button>
+        구글 캘린더에 저장
+      </a>
+      <a class="ics-sub" href="jiho-dol.ics" download="jiho-dol.ics" type="text/calendar">아이폰·PC 달력 파일(.ics) 내려받기</a>
       <iframe class="map-frame" src="https://maps.google.com/maps?q=37.5981008,127.0905139&amp;z=16&amp;output=embed" title="더아너스 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="margin-top:16px"></iframe>
       <div class="addr-box">
         <div class="addr-name">더아너스 (C동 지하 1층)</div>
@@ -2374,14 +2403,26 @@ footer { font-size: 18px; }
     calGrid.appendChild(el);
   }
 
-  // Countdown
+  // Countdown + 실시간 남은 날 안내 문구
   const target = new Date("2027-01-23T18:00:00+09:00").getTime();
+  const partyDayStart = new Date("2027-01-23T00:00:00+09:00").getTime();
+  const partyDayEnd = partyDayStart + 86400000;
   function updateCountdown() {
-    const diff = Math.max(0, target - Date.now());
+    const now = Date.now();
+    const diff = Math.max(0, target - now);
     document.getElementById("dDays").textContent = String(Math.floor(diff / 86400000));
     document.getElementById("dHours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
     document.getElementById("dMins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
     document.getElementById("dSecs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+    const leftEl = document.getElementById("ddayLeft");
+    if (leftEl) {
+      if (now >= partyDayStart && now < partyDayEnd) leftEl.textContent = "드디어 오늘, 지호의 첫돌이에요!";
+      else if (now >= partyDayEnd) leftEl.textContent = "함께해 주셔서 고마워요!";
+      else {
+        const daysLeft = Math.ceil((partyDayStart - now) / 86400000);
+        leftEl.textContent = "지호의 첫돌이 " + daysLeft + "일 남았어요!";
+      }
+    }
   }
   updateCountdown();
   setInterval(updateCountdown, 1000);
@@ -3130,56 +3171,6 @@ footer { font-size: 18px; }
     }
     document.addEventListener("visibilitychange", function () {
       if (!document.hidden && djMyVote) djRefreshVotes();
-    });
-  })();
-
-  // ---- 🗓️ 달력에 저장 (.ics) ----
-  (function initIcs() {
-    const btn = document.getElementById("icsBtn");
-    if (!btn) return;
-    btn.addEventListener("click", function () {
-      const lines = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//jiho-first-birthday//KO",
-        "CALSCALE:GREGORIAN",
-        "METHOD:PUBLISH",
-        "BEGIN:VTIMEZONE",
-        "TZID:Asia/Seoul",
-        "BEGIN:STANDARD",
-        "DTSTART:19700101T000000",
-        "TZOFFSETFROM:+0900",
-        "TZOFFSETTO:+0900",
-        "TZNAME:KST",
-        "END:STANDARD",
-        "END:VTIMEZONE",
-        "BEGIN:VEVENT",
-        "UID:jiho-first-birthday-20270123@neogulmen.github.io",
-        "DTSTAMP:20261231T000000Z",
-        "DTSTART;TZID=Asia/Seoul:20270123T180000",
-        "DTEND;TZID=Asia/Seoul:20270123T200000",
-        "SUMMARY:김지호 첫돌 잔치",
-        "LOCATION:서울시 중랑구 망우로 353 C동 지하1층 더아너스",
-        "DESCRIPTION:김지호 첫돌 잔치에 초대합니다.\\n2027년 1월 23일 (토) 저녁 6시\\n서울시 중랑구 망우로 353 C동 지하1층 더아너스",
-        "BEGIN:VALARM",
-        "TRIGGER:-P1D",
-        "ACTION:DISPLAY",
-        "DESCRIPTION:김지호 첫돌 잔치가 내일이에요!",
-        "END:VALARM",
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ];
-      const ics = lines.join("\r\n") + "\r\n";
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "jiho-first-birthday.ics";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-      showToast("달력에 저장할 파일(.ics)을 준비했어요!");
     });
   })();
 
