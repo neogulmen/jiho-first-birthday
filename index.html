@@ -3008,14 +3008,14 @@ footer { font-size: 18px; }
   //                                          → { ok, alreadyVoted, choice, votes, total }
   //  · 구버전 스크립트(votes 필드 없음)·오프라인이면 로컬 폴백(내가 고른 카드 1표, 나머지 0표)
   const DJ_ITEMS = [
-    { id: "money",       name: "돈(엽전)", label: "엽전",   img: "img/doljabi/money.jpg" },
-    { id: "gavel",       name: "판사봉",   label: "판사봉", img: "img/doljabi/gavel.jpg" },
-    { id: "pencil",      name: "연필(붓)", label: "붓",     img: "img/doljabi/pencil.jpg" },
-    { id: "stethoscope", name: "청진기",   label: "청진기", img: "img/doljabi/stethoscope.jpg" },
-    { id: "mic",         name: "마이크",   label: "마이크", img: "img/doljabi/mic.jpg" },
-    { id: "thread",      name: "실타래",   label: "실타래", img: "img/doljabi/thread.jpg" },
-    { id: "golf",        name: "골프공",   label: "골프공", img: "img/doljabi/golf.jpg" },
-    { id: "mouse",       name: "마우스",   label: "마우스", img: "img/doljabi/mouse.jpg" },
+    { id: "money",       name: "돈",     label: "돈",     img: "img/doljabi/money.jpg?v=2" },
+    { id: "gavel",       name: "판사봉", label: "판사봉", img: "img/doljabi/gavel.jpg?v=2" },
+    { id: "pencil",      name: "펜",     label: "펜",     img: "img/doljabi/pencil.jpg?v=2" },
+    { id: "stethoscope", name: "청진기", label: "청진기", img: "img/doljabi/stethoscope.jpg?v=2" },
+    { id: "mic",         name: "마이크", label: "마이크", img: "img/doljabi/mic.jpg?v=2" },
+    { id: "thread",      name: "실타래", label: "실타래", img: "img/doljabi/thread.jpg?v=2" },
+    { id: "golf",        name: "골프공", label: "골프공", img: "img/doljabi/golf.jpg?v=2" },
+    { id: "mouse",       name: "축구공", label: "축구공", img: "img/doljabi/mouse.jpg?v=2" },
   ];
   const DJ_VOTE_KEY = "jiho_doljabi_my_vote_v1";   // 이 브라우저의 선택 (1회 고정 · 수정 불가)
   const DJ_VID_KEY  = "jiho_doljabi_voter_id_v1";  // 브라우저별 영구 voterId (v_ + 랜덤 20자)
