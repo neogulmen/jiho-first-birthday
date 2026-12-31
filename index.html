@@ -905,17 +905,44 @@ footer .seal { position: static; transform: rotate(-3deg); }
 }
 
 /* ================================================================
-   ✨ 전래동화 컨셉츄얼 업그레이드
-   두루마리 인트로 · 반딧불이 · 챕터 배지 · 지호 소개 카드 ·
-   민화 돌잡이 카드 · 라이트박스 · .ics 저장 · 하단 퀵바
+   ✨ 전래동화 컨셉츄얼 업그레이드 (v2 · concept2)
+   - 가로 넘침 완전 차단(overflow-x: clip) + 60fps 경량화
+   - 리얼 원목 축 수묵 산수 두루마리 오프닝 · 반딧불이 · 챕터 배지
+   - 지호 소개 카드 · 민화 돌잡이 카드(실시간 합산) · 라이트박스
+   - 캘린더(.ics) 저장 · 하단 퀵바
    ================================================================ */
 
-body { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+/* ---------- 가로 넘침 0% + 스크롤 경량화 기본 ---------- */
+html { overflow-x: hidden; }
+body { padding-bottom: calc(104px + env(safe-area-inset-bottom)); overflow-x: hidden; }
+@supports (overflow-x: clip) {
+  html, body { overflow-x: clip; }
+  main, .wrap, section, .card, .dj-wrap, .hero, .hero-birds { overflow-x: clip; }
+}
 body.intro-open { overflow: hidden; }
 body.lb-open { overflow: hidden; }
 section[id], header[id] { scroll-margin-top: 10px; }
 
-/* ---------- 은은한 금빛 반딧불이 ---------- */
+/* 배경 날갯짓은 포스터 프레임 안에서만 (가로로 밀려나가지 않게 클립!) */
+.hero-birds { overflow: hidden; border-radius: 20px; }
+
+/* 배경음악 버튼: blur 제거(스크롤 버벅임 방지) */
+.bgm-btn {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(255, 251, 240, 0.97);
+}
+
+/* 스크롤 등장: 가볍게 opacity + translateY(14px) 1회 전환 */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  will-change: auto;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ---------- 은은한 금빛 반딧불이 (6개 · 그림자 blur 없이 초경량) ---------- */
 .firefly-layer {
   position: fixed;
   inset: 0;
@@ -925,63 +952,112 @@ section[id], header[id] { scroll-margin-top: 10px; }
 }
 .ff {
   position: absolute;
-  width: 7px;
-  height: 7px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: radial-gradient(circle, #FFF1BE 0%, #F2C96B 45%, rgba(242, 201, 107, 0) 72%);
-  box-shadow: 0 0 12px 3px rgba(242, 201, 107, 0.5);
+  background: radial-gradient(circle, rgba(255, 243, 196, 0.95) 0%, rgba(242, 201, 107, 0.7) 30%, rgba(242, 201, 107, 0) 68%);
   opacity: 0;
   will-change: transform, opacity;
   animation: fireflyFloat var(--dur, 12s) ease-in-out var(--delay, 0s) infinite alternate;
 }
 @keyframes fireflyFloat {
-  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.8); }
-  18% { opacity: 0.6; }
-  50% { opacity: 0.92; transform: translate3d(calc(var(--dx, 30px) * 0.5), calc(var(--dy, -24px) * 0.5), 0) scale(1.08); }
-  78% { opacity: 0.35; }
-  100% { opacity: 0; transform: translate3d(var(--dx, 30px), var(--dy, -24px), 0) scale(0.85); }
+  0% { opacity: 0; transform: translate3d(0, 0, 0); }
+  20% { opacity: 0.75; }
+  50% { opacity: 0.95; transform: translate3d(calc(var(--dx, 30px) * 0.5), calc(var(--dy, -24px) * 0.5), 0); }
+  78% { opacity: 0.4; }
+  100% { opacity: 0; transform: translate3d(var(--dx, 30px), var(--dy, -24px), 0); }
 }
 
-/* ---------- 📜 두루마리 · [돌] 낙인 오프닝 ---------- */
+/* ---------- 📜 리얼 원목 축 수묵 산수 두루마리 오프닝 ---------- */
 .scroll-intro {
   position: fixed;
   inset: 0;
   z-index: 300;
   overflow: hidden;
+  background: radial-gradient(120% 88% at 50% 38%, #4d3827 0%, #2f2116 52%, #150e09 100%);
   -webkit-tap-highlight-color: transparent;
+  opacity: 1;
+  transition: opacity 0.5s ease;
 }
+.scroll-intro.fade { opacity: 0; pointer-events: none; }
 .scroll-intro.done { display: none !important; }
 .scroll-intro.opening { pointer-events: none; }
-.si-half {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 50.5%;
-  background-color: #f7efdc;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.32 0 0 0 0 0.18 0 0 0 0.10 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
-    repeating-linear-gradient(0deg, rgba(160, 130, 80, 0.05) 0 1px, transparent 1px 8px),
-    repeating-linear-gradient(90deg, rgba(160, 130, 80, 0.04) 0 1px, transparent 1px 11px);
-  transition: transform 0.9s cubic-bezier(0.65, 0, 0.25, 1);
-  will-change: transform;
-  box-shadow: 0 0 34px rgba(60, 40, 10, 0.16);
-}
-.si-half.si-top { top: 0; z-index: 1; }
-.si-half.si-bottom { bottom: 0; z-index: 2; }
-.si-rod {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  height: 14px;
-  border-radius: 7px;
-  background: linear-gradient(180deg, #8a6237 0%, #c79a5e 35%, #a5794a 65%, #6d4a28 100%);
-  box-shadow: 0 3px 8px rgba(40, 25, 10, 0.35);
-}
-.si-top .si-rod { top: 12px; }
-.si-bottom .si-rod { bottom: 12px; }
-.scroll-intro.opening .si-half.si-top { transform: translate3d(0, -102%, 0); }
-.scroll-intro.opening .si-half.si-bottom { transform: translate3d(0, 102%, 0); }
 
+/* 수묵 산수 · 구름 · 소나무 한지 두루마리 종이 */
+.si-paper {
+  position: absolute;
+  inset: 0;
+  background-color: #c9b08a;
+  background-image: url("img/scroll-paper.jpg");
+  background-size: cover;
+  background-position: 50% 42%;
+  background-repeat: no-repeat;
+  clip-path: inset(0 12.5% 0 12.5%);
+  transition: clip-path 1.05s cubic-bezier(0.72, 0.02, 0.24, 1);
+  will-change: clip-path;
+  box-shadow: inset 0 0 46px rgba(48, 30, 12, 0.35);
+  pointer-events: none;
+}
+.scroll-intro.opening .si-paper { clip-path: inset(0 0 0 0); }
+.si-paper-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(46, 30, 14, 0.38) 0%, rgba(46, 30, 14, 0) 11%, rgba(46, 30, 14, 0) 89%, rgba(46, 30, 14, 0.38) 100%),
+    linear-gradient(180deg, rgba(46, 30, 14, 0.34) 0%, rgba(46, 30, 14, 0) 8%, rgba(46, 30, 14, 0) 92%, rgba(46, 30, 14, 0.36) 100%);
+  pointer-events: none;
+}
+.si-paper-mark {
+  position: absolute;
+  top: 13%;
+  right: 15.5%;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: #B8472F;
+  box-shadow: inset 0 0 0 2px rgba(255, 246, 230, 0.55);
+  transform: rotate(4deg);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* 좌우 리얼 원목 축 (나무 봉 + 위아래 마감 손잡이) */
+.si-roller {
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  width: 46px;
+  z-index: 3;
+  border-radius: 23px;
+  background:
+    repeating-linear-gradient(180deg, rgba(70, 40, 15, 0.05) 0 3px, rgba(255, 230, 190, 0.05) 3px 7px),
+    linear-gradient(90deg, #2c1a0b 0%, #6d4723 9%, #a97a46 26%, #d8b17a 44%, #f2d8aa 51%, #c79b64 62%, #8b6139 80%, #4a2e15 92%, #221307 100%);
+  box-shadow:
+    0 20px 34px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 236, 200, 0.18),
+    inset 0 16px 18px rgba(255, 236, 200, 0.16),
+    inset 0 -16px 18px rgba(20, 10, 4, 0.48);
+  transition: transform 1.05s cubic-bezier(0.72, 0.02, 0.24, 1);
+  will-change: transform;
+}
+.si-roller-left { left: calc(12.5% - 23px); }
+.si-roller-right { right: calc(12.5% - 23px); }
+.scroll-intro.opening .si-roller-left { transform: translate3d(-12.5vw, 0, 0); }
+.scroll-intro.opening .si-roller-right { transform: translate3d(12.5vw, 0, 0); }
+.si-knob {
+  position: absolute;
+  left: 50%;
+  width: 24px;
+  height: 20px;
+  transform: translateX(-50%);
+  border-radius: 6px;
+  background: linear-gradient(90deg, #24130a 0%, #5c3819 28%, #966437 50%, #59351a 74%, #1f1007 100%);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+.si-knob-top { top: -7px; }
+.si-knob-bottom { bottom: -7px; }
+
+/* 오프닝 가운데 내용 */
 .si-center {
   position: absolute;
   inset: 0;
@@ -990,91 +1066,126 @@ section[id], header[id] { scroll-margin-top: 10px; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 24px 26px;
   text-align: center;
-  transition: opacity 0.4s ease, transform 0.55s ease;
+  transition: opacity 0.32s ease, transform 0.5s ease;
 }
+.si-center::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(92vw, 430px);
+  height: min(72vh, 580px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(250, 241, 220, 0.9) 0%, rgba(250, 241, 220, 0.66) 50%, rgba(250, 241, 220, 0) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+.si-center > * { position: relative; z-index: 1; }
 .scroll-intro.opening .si-center { opacity: 0; transform: scale(1.03); }
+
 .si-skip {
   position: absolute;
   z-index: 6;
   top: max(12px, env(safe-area-inset-top));
   right: 14px;
-  height: 38px;
-  padding: 0 15px;
+  height: 40px;
+  padding: 0 16px;
   border-radius: 999px;
-  border: 1.5px solid rgba(30, 53, 86, 0.35);
-  background: rgba(255, 251, 240, 0.72);
-  color: var(--navy);
+  border: 1.5px solid rgba(74, 46, 20, 0.35);
+  background: rgba(255, 248, 236, 0.92);
+  color: #4a2e15;
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
 }
 .si-skip:active { transform: scale(0.95); }
+
 .si-seal {
-  width: 62px;
-  height: 62px;
+  width: 64px;
+  height: 64px;
   border-radius: 12px;
-  background: #B8472F;
+  background: linear-gradient(180deg, #C8513A 0%, #A93724 100%);
   color: #FFF6E6;
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 34px;
+  font-size: 36px;
   line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   letter-spacing: 0;
-  box-shadow: inset 0 0 0 3px rgba(255, 246, 230, 0.55), 0 8px 20px rgba(150, 50, 30, 0.3);
+  box-shadow: inset 0 0 0 3px rgba(255, 246, 230, 0.6), 0 8px 20px rgba(150, 50, 30, 0.35);
   transform: rotate(-3deg);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 .si-kicker {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-family: var(--serif);
-  font-size: 13.5px;
+  font-size: 14px;
+  font-weight: 700;
   letter-spacing: 0.14em;
-  color: var(--green);
+  color: #2F5A4E;
 }
 .si-title {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-family: var(--serif);
   font-weight: 700;
-  font-size: clamp(24px, 7.4vw, 30px);
+  font-size: clamp(25px, 7.6vw, 32px);
   letter-spacing: 0.06em;
   color: var(--navy);
+  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.7);
 }
 .si-date {
-  margin: 0 0 4px;
+  margin: 0 0 3px;
   font-family: var(--round);
-  font-size: 19px;
-  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  color: #3A2A18;
 }
 .si-place {
-  margin: 0 0 26px;
+  margin: 0 0 22px;
   font-family: var(--serif);
-  font-size: 13.5px;
-  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  color: #5B4732;
 }
+/* 어르신 배려: 큰 붉은 낙인 버튼 + 살짝 맥박(pulse) */
 .si-open {
-  height: 52px;
-  padding: 0 30px;
+  min-width: 252px;
+  height: 62px;
+  padding: 0 34px;
   border-radius: 999px;
-  border: none;
-  background: var(--navy);
-  color: #FFF9EA;
+  border: 2.5px solid #FFF1D8;
+  background: linear-gradient(180deg, #C8513A 0%, #A93724 100%);
+  color: #FFF8EC;
   font-family: var(--round);
-  font-size: 18px;
+  font-weight: 700;
+  font-size: 22px;
   letter-spacing: 0.04em;
   cursor: pointer;
-  box-shadow: 0 10px 22px rgba(30, 53, 86, 0.3);
+  box-shadow: 0 10px 24px rgba(110, 30, 18, 0.5), inset 0 2px 0 rgba(255, 240, 210, 0.35), 0 0 0 6px rgba(255, 241, 216, 0.4);
+  animation: siPulse 1.6s ease-in-out infinite;
 }
-.si-open:active { transform: scale(0.96); }
+@keyframes siPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.055); }
+}
+.si-open:active { transform: scale(0.96); animation: none; }
 .si-hint {
-  margin: 14px 0 0;
-  font-size: 12px;
-  color: var(--muted);
+  margin: 15px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #4A3826;
+  opacity: 0.92;
+}
+@media (max-width: 360px) {
+  .si-open { min-width: 224px; padding: 0 24px; font-size: 20px; }
+  .si-title { font-size: 24px; }
 }
 
 /* ---------- 📖 챕터 배지 ---------- */
@@ -1190,6 +1301,7 @@ section[id], header[id] { scroll-margin-top: 10px; }
   justify-content: center;
 }
 .snake-art svg { width: 54px; height: 54px; display: block; }
+.snake-copy { min-width: 0; }
 .snake-label {
   font-family: var(--round);
   font-size: 15px;
@@ -1206,7 +1318,7 @@ section[id], header[id] { scroll-margin-top: 10px; }
 /* ---------- 🎴 돌잡이 예측 카드 (민화 4×2 미니 섹션) ---------- */
 .dj-section { margin-top: 26px; }
 .dj-wrap {
-  background: rgba(255, 251, 240, 0.84);
+  background: rgba(255, 251, 240, 0.86);
   border: 1.5px dashed #D2BE97;
   border-radius: 20px;
   padding: 18px 10px 14px;
@@ -1234,11 +1346,12 @@ section[id], header[id] { scroll-margin-top: 10px; }
 }
 .dj-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 7px;
 }
 .dj-card {
   position: relative;
+  min-width: 0;
   aspect-ratio: 1 / 1;
   border: none;
   padding: 0;
@@ -1372,7 +1485,7 @@ section[id], header[id] { scroll-margin-top: 10px; }
 .lightbox {
   z-index: 160;
   padding: 0;
-  background-color: rgba(34, 25, 16, 0.95);
+  background-color: rgba(34, 25, 16, 0.96);
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.45 0 0 0 0 0.25 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -1440,7 +1553,7 @@ section[id], header[id] { scroll-margin-top: 10px; }
 }
 .lb-arrow.prev { left: 8px; }
 .lb-arrow.next { right: 8px; }
-.lb-close:active, .lb-arrow:active { transform: scale(0.93); }
+.lb-close:active { transform: scale(0.93); }
 .lb-arrow:active { transform: translateY(-50%) scale(0.93); }
 .lightbox img {
   max-width: min(88vw, 520px);
@@ -1485,7 +1598,7 @@ section[id], header[id] { scroll-margin-top: 10px; }
 /* ---------- 제5장 방명록 카드 ---------- */
 .gb-card { margin-top: 16px; }
 
-/* ---------- 🧭 하단 고정 미니 퀵바 ---------- */
+/* ---------- 🧭 하단 고정 미니 퀵바 (blur 없이 반투명 크림 한지) ---------- */
 .quickbar {
   position: fixed;
   left: 50%;
@@ -1496,14 +1609,12 @@ section[id], header[id] { scroll-margin-top: 10px; }
   grid-template-columns: repeat(5, 1fr);
   gap: 2px;
   padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-  background: rgba(251, 244, 228, 0.86);
-  -webkit-backdrop-filter: blur(12px) saturate(1.15);
-  backdrop-filter: blur(12px) saturate(1.15);
+  background: rgba(251, 244, 228, 0.97);
   border-top: 1.5px solid rgba(200, 155, 75, 0.5);
   border-left: 1px solid rgba(200, 155, 75, 0.18);
   border-right: 1px solid rgba(200, 155, 75, 0.18);
   border-radius: 18px 18px 0 0;
-  box-shadow: 0 -8px 24px rgba(96, 72, 40, 0.14);
+  box-shadow: 0 -6px 18px rgba(96, 72, 40, 0.14);
   z-index: 110;
 }
 .quickbar a {
@@ -1549,7 +1660,8 @@ section[id], header[id] { scroll-margin-top: 10px; }
   .ff, .pt, .fly, .fly .bob, .magpie .wing, .crane .wing, .bfly .wl, .bfly .wr { animation: none !important; }
   .firefly-layer, .fly-layer, .petal-layer { display: none !important; }
   .dj-inner { transition: none !important; }
-  .si-half, .si-center { transition: none !important; }
+  .si-paper, .si-roller, .si-center { transition: none !important; }
+  .si-open { animation: none !important; }
   .scroll-intro.opening .si-center { opacity: 0; }
 }
 
@@ -1557,10 +1669,14 @@ section[id], header[id] { scroll-margin-top: 10px; }
 </head>
 <body class="intro-open">
 
-<!-- 📜 오프닝 두루마리 · [돌] 낙인 인트로 -->
+<!-- 📜 오프닝 두루마리 · [돌] 낙인 인트로 (리얼 원목 축 · 수묵 산수 한지) -->
 <div class="scroll-intro" id="scrollIntro" role="dialog" aria-modal="true" aria-label="김지호 첫돌전 두루마리">
-  <div class="si-half si-top" aria-hidden="true"><div class="si-rod"></div></div>
-  <div class="si-half si-bottom" aria-hidden="true"><div class="si-rod"></div></div>
+  <div class="si-paper" aria-hidden="true">
+    <span class="si-paper-shade"></span>
+    <span class="si-paper-mark"></span>
+  </div>
+  <div class="si-roller si-roller-left" aria-hidden="true"><span class="si-knob si-knob-top"></span><span class="si-knob si-knob-bottom"></span></div>
+  <div class="si-roller si-roller-right" aria-hidden="true"><span class="si-knob si-knob-top"></span><span class="si-knob si-knob-bottom"></span></div>
   <button class="si-skip" id="siSkip" type="button">건너뛰기</button>
   <div class="si-center" id="siCenter">
     <div class="si-seal" aria-hidden="true">돌</div>
@@ -1568,7 +1684,7 @@ section[id], header[id] { scroll-margin-top: 10px; }
     <h1 class="si-title">제1권 · 김지호 첫돌전</h1>
     <p class="si-date">2027.01.23 (토) 저녁 6시</p>
     <p class="si-place">서울 중랑구 망우로 353 C동 지하1층 더아너스</p>
-    <button class="si-open" id="siOpen" type="button">두루마리 펼치기</button>
+    <button class="si-open" id="siOpen" type="button">여기를 눌러주시오</button>
     <p class="si-hint">화면을 톡 눌러도 펼쳐져요 · 가야금 생일 노래가 함께 흘러요</p>
   </div>
 </div>
@@ -2111,7 +2227,7 @@ section[id], header[id] { scroll-margin-top: 10px; }
   // 한지 위로 살랑 떨어지는 꽃잎
   const petalLayer = document.getElementById("petals");
   const petalColors = ["#F0BEB6","#EACF9C","#C8D8E4","#F3D9C2","#D9BFE0"];
-  for (let i = 0; i < 22; i++) {
+  for (let i = 0; i < 12; i++) {
     const el = document.createElement("span");
     el.className = "pt";
     el.style.left = Math.random() * 100 + "vw";
@@ -2751,7 +2867,7 @@ section[id], header[id] { scroll-margin-top: 10px; }
   (function initFireflies() {
     const layer = document.getElementById("fireflies");
     if (!layer || prefersReduced) return;
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 6; i++) {
       const f = document.createElement("span");
       f.className = "ff";
       f.style.left = (4 + Math.random() * 92).toFixed(2) + "vw";
@@ -2779,12 +2895,14 @@ section[id], header[id] { scroll-margin-top: 10px; }
         if (!userPaused && bgm.paused) startBgm().catch(function () {});
       } catch (e) {}
       if (instant || prefersReduced) {
-        intro.classList.add("opening");
+        intro.classList.add("opening", "fade");
         finishIntro();
         return;
       }
       intro.classList.add("opening");
-      setTimeout(finishIntro, 950);
+      // 원목 축이 양옆으로 벌어지며 종이가 쫙 펼쳐진 뒤, 부드럽게 사라짐
+      setTimeout(function () { intro.classList.add("fade"); }, 650);
+      setTimeout(finishIntro, 1250);
     }
     intro.addEventListener("click", function (e) {
       if (e.target && e.target.closest && e.target.closest("#siSkip")) {
